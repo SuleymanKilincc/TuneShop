@@ -9,6 +9,8 @@ namespace TuneShop.Core.Parts
         public required int Diameter { get; set; }
         public required TireType TireType { get; set; }
 
+        public override PartCategory Category => PartCategory.Tire;
+
         public override string Describe()
         {
             return $"Tire: {Name}, {Width}/{AspectRatio}R{Diameter}, {TireType}, grip , {Price:C}, {Weight} kg";

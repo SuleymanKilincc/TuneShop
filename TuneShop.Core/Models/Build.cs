@@ -1,12 +1,14 @@
-﻿using TuneShop.Core.Parts;
+﻿using TuneShop.Core.Enums;
+using TuneShop.Core.Parts;
 
 namespace TuneShop.Core.Models
 {
     public class Build
     {
-        private readonly List<Part> _parts = new List<Part>();
+        // One slot per category, so two engines can never be installed at once.
+        private readonly Dictionary<PartCategory, Part> _parts = new Dictionary<PartCategory, Part>();
 
-        public IReadOnlyList<Part> Parts => _parts;
+        public IReadOnlyCollection<Part> Parts => _parts.Values;
 
         public Vehicle Vehicle { get; }
 
@@ -17,39 +19,30 @@ namespace TuneShop.Core.Models
 
         public void AddPart(Part part)
         {
-            if (_parts.Any(p => p.GetType() == part.GetType()))
-                throw new InvalidOperationException($"Build already has a part of type {part.GetType().Name}.");
-            _parts.Add(part);
+            if (!_parts.TryAdd(part.Category, part))
+                throw new InvalidOperationException($"Build already has a part of type {part.Category}.");
         }
 
         public double GetTotalWeight()
         {
-            double totalWeight = _parts.Sum(p => p.Weight) + Vehicle.Weight;
+            double totalWeight = Parts.Sum(p => p.Weight) + Vehicle.Weight;
             return totalWeight;
         }
 
         public decimal GetTotalPrice()
         {
-            decimal totalPrice = _parts.Sum(p => p.Price);
+            decimal totalPrice = Parts.Sum(p => p.Price);
             return totalPrice;
         }
 
         public int GetTotalHorsepower()
         {
-            Engine? engine = _parts.OfType<Engine>().FirstOrDefault();
-
-            if (engine != null)
-                return engine.Horsepower;
-
-            return Vehicle.Horsepower;
+            return GetInstalledEngine()?.Horsepower ?? Vehicle.Horsepower;
         }
 
         public int GetTotalTorque()
         {
-            Engine? engine = _parts.OfType<Engine>().FirstOrDefault();
-            if (engine != null)
-                return engine.Torque;
-            return Vehicle.Torque;
+            return GetInstalledEngine()?.Torque ?? Vehicle.Torque;
         }
 
         public int GetAveragePartScore()
@@ -57,21 +50,29 @@ namespace TuneShop.Core.Models
             if (_parts.Count == 0)
                 return 0;
 
-            return (int)Math.Round(_parts.Average(p => p.CalculateScore()));
+            return (int)Math.Round(Parts.Average(p => p.CalculateScore()));
         }
 
         public void RemovePart(Part part)
         {
-            if (!_parts.Remove(part))
+            // The slot must hold this exact part, not just any part of the same category.
+            if (!_parts.TryGetValue(part.Category, out Part? installed) || installed != part)
                 throw new InvalidOperationException("Build does not contain the specified part.");
+
+            _parts.Remove(part.Category);
         }
 
         public void ReplacePart(Part part)
         {
-            int removed = _parts.RemoveAll(p => p.GetType() == part.GetType());
-            if (removed == 0)
-                throw new InvalidOperationException($"Build does not contain a part of type {part.GetType().Name}.");
-            _parts.Add(part);
+            if (!_parts.ContainsKey(part.Category))
+                throw new InvalidOperationException($"Build does not contain a part of type {part.Category}.");
+
+            _parts[part.Category] = part;
+        }
+
+        private Engine? GetInstalledEngine()
+        {
+            return _parts.GetValueOrDefault(PartCategory.Engine) as Engine;
         }
     }
 }

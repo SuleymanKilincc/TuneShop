@@ -10,6 +10,8 @@ namespace TuneShop.Core.Parts
         public required int RotorThickness { get; set; }
         public required BrakeType BrakeType { get; set; }
 
+        public override PartCategory Category => PartCategory.Brake;
+
     
         public override string Describe()
         {

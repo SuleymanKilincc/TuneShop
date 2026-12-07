@@ -1,0 +1,9 @@
+namespace TuneShop.Core.Enums
+{
+    public enum PartCategory
+    {
+        Engine,
+        Tire,
+        Brake
+    }
+}

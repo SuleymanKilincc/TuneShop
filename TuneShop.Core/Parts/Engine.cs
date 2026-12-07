@@ -11,6 +11,8 @@ namespace TuneShop.Core.Parts
         public required int MaxRpm { get; set; }
         public required FuelType FuelType { get; set; }
 
+        public override PartCategory Category => PartCategory.Engine;
+
         public override string Describe()
         {
             return $"Engine: {Name}, {Horsepower} hp, {Torque} Nm, {Cylinders} cyl, {DisplacementCc} cc, {FuelType}, {Price:C}, {Weight} kg";
