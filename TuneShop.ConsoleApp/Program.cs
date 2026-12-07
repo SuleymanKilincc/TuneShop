@@ -3,6 +3,40 @@ using TuneShop.Core.Models;
 using TuneShop.Core.Parts;
 
 Vehicle car1 = new Vehicle("Coupe GT", 200, 250, 1250, VehicleType.Sport, 2018);
+
+car1.AddStockPart(new Engine
+{
+    Name = "Factory 2.0",
+    Horsepower = 200,
+    Torque = 250,
+    Cylinders = 4,
+    DisplacementCc = 1998,
+    MaxRpm = 6500,
+    FuelType = FuelType.Petrol,
+    Weight = 150,
+    Price = 0
+});
+car1.AddStockPart(new Tire
+{
+    Name = "Factory Tires",
+    Diameter = 17,
+    Width = 215,
+    AspectRatio = 45,
+    TireType = TireType.Street,
+    Weight = 18,
+    Price = 0
+});
+car1.AddStockPart(new Brake
+{
+    Name = "Factory Brakes",
+    Diameter = 300,
+    PadThickness = 12,
+    RotorThickness = 24,
+    BrakeType = BrakeType.Street,
+    Weight = 12,
+    Price = 0
+});
+
 Build build1 = new Build(car1);
 
 Vehicle car2 = new Vehicle("Sedan LX", 150, 200, 1500, VehicleType.Sport, 2019);
@@ -56,8 +90,9 @@ Console.WriteLine(build1.GetTotalTorque());
 Console.WriteLine(build2.GetAveragePartScore());  
 
 build1.RemovePart(engine);
-Console.WriteLine(build1.GetTotalHorsepower());  
-Console.WriteLine(build1.Parts.Count);
+Console.WriteLine(build1.GetTotalHorsepower());
+Console.WriteLine(build1.Upgrades.Count);
+Console.WriteLine(build1.GetInstalledPart(PartCategory.Engine)?.Name);
 
 Console.WriteLine(build1.GetAveragePartScore());   
 Console.WriteLine(build1.GetTotalWeight());        
@@ -73,7 +108,7 @@ var newTire = new Tire {
 };
 build1.ReplacePart(newTire);
 Console.WriteLine(build1.GetTotalWeight());        
-Console.WriteLine(build1.Parts.Count);            
+Console.WriteLine(build1.Upgrades.Count);
 
 try { build1.RemovePart(engine); }                
 catch (InvalidOperationException ex) { Console.WriteLine(ex.Message); }
@@ -81,7 +116,7 @@ catch (InvalidOperationException ex) { Console.WriteLine(ex.Message); }
 try
 {
     build1.AddPart(engine);              
-    Console.WriteLine(build1.Parts.Count);   
+    Console.WriteLine(build1.Upgrades.Count);
 
     build1.AddPart(engine);              
 }

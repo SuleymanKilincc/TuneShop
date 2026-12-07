@@ -5,10 +5,11 @@ namespace TuneShop.Core.Models
 {
     public class Build
     {
+        // Only upgrades are stored here; a slot without one keeps the factory part.
         // One slot per category, so two engines can never be installed at once.
-        private readonly Dictionary<PartCategory, Part> _parts = new Dictionary<PartCategory, Part>();
+        private readonly Dictionary<PartCategory, Part> _upgrades = new Dictionary<PartCategory, Part>();
 
-        public IReadOnlyCollection<Part> Parts => _parts.Values;
+        public IReadOnlyCollection<Part> Upgrades => _upgrades.Values;
 
         public Vehicle Vehicle { get; }
 
@@ -19,19 +20,27 @@ namespace TuneShop.Core.Models
 
         public void AddPart(Part part)
         {
-            if (!_parts.TryAdd(part.Category, part))
+            if (!_upgrades.TryAdd(part.Category, part))
                 throw new InvalidOperationException($"Build already has a part of type {part.Category}.");
+        }
+
+        // What is on the car right now: the upgrade if there is one, otherwise the stock part.
+        public Part? GetInstalledPart(PartCategory category)
+        {
+            return _upgrades.GetValueOrDefault(category) ?? Vehicle.GetStockPart(category);
         }
 
         public double GetTotalWeight()
         {
-            double totalWeight = Parts.Sum(p => p.Weight) + Vehicle.Weight;
-            return totalWeight;
+            // Vehicle.Weight already includes the stock parts, so a swap only adds the difference.
+            double difference = Upgrades.Sum(p => p.Weight - (Vehicle.GetStockPart(p.Category)?.Weight ?? 0));
+            return Vehicle.Weight + difference;
         }
 
         public decimal GetTotalPrice()
         {
-            decimal totalPrice = Parts.Sum(p => p.Price);
+            // Stock parts came with the car, so only upgrades cost money.
+            decimal totalPrice = Upgrades.Sum(p => p.Price);
             return totalPrice;
         }
 
@@ -47,32 +56,33 @@ namespace TuneShop.Core.Models
 
         public int GetAveragePartScore()
         {
-            if (_parts.Count == 0)
+            if (_upgrades.Count == 0)
                 return 0;
 
-            return (int)Math.Round(Parts.Average(p => p.CalculateScore()));
+            return (int)Math.Round(Upgrades.Average(p => p.CalculateScore()));
         }
 
+        // Removing an upgrade puts the stock part back.
         public void RemovePart(Part part)
         {
             // The slot must hold this exact part, not just any part of the same category.
-            if (!_parts.TryGetValue(part.Category, out Part? installed) || installed != part)
+            if (!_upgrades.TryGetValue(part.Category, out Part? installed) || installed != part)
                 throw new InvalidOperationException("Build does not contain the specified part.");
 
-            _parts.Remove(part.Category);
+            _upgrades.Remove(part.Category);
         }
 
         public void ReplacePart(Part part)
         {
-            if (!_parts.ContainsKey(part.Category))
+            if (!_upgrades.ContainsKey(part.Category))
                 throw new InvalidOperationException($"Build does not contain a part of type {part.Category}.");
 
-            _parts[part.Category] = part;
+            _upgrades[part.Category] = part;
         }
 
         private Engine? GetInstalledEngine()
         {
-            return _parts.GetValueOrDefault(PartCategory.Engine) as Engine;
+            return GetInstalledPart(PartCategory.Engine) as Engine;
         }
     }
 }
