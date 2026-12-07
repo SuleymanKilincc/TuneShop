@@ -46,12 +46,16 @@ namespace TuneShop.Core.Models
 
         public int GetTotalHorsepower()
         {
-            return GetInstalledEngine()?.Horsepower ?? Vehicle.Horsepower;
+            int engineHorsepower = GetInstalledEngine()?.Horsepower ?? Vehicle.Horsepower;
+            double gain = GetGainPercent(m => m.PowerGainPercent);
+            return (int)Math.Round(engineHorsepower * (1 + gain / 100));
         }
 
         public int GetTotalTorque()
         {
-            return GetInstalledEngine()?.Torque ?? Vehicle.Torque;
+            int engineTorque = GetInstalledEngine()?.Torque ?? Vehicle.Torque;
+            double gain = GetGainPercent(m => m.TorqueGainPercent);
+            return (int)Math.Round(engineTorque * (1 + gain / 100));
         }
 
         public int GetAveragePartScore()
@@ -78,6 +82,17 @@ namespace TuneShop.Core.Models
                 throw new InvalidOperationException($"Build does not contain a part of type {part.Category}.");
 
             _upgrades[part.Category] = part;
+        }
+
+        // Factory figures already include the stock parts, so only the difference to them counts.
+        private double GetGainPercent(Func<IPowerModifier, double> gainOf)
+        {
+            return Upgrades.Sum(p =>
+            {
+                double upgrade = p is IPowerModifier added ? gainOf(added) : 0;
+                double stock = Vehicle.GetStockPart(p.Category) is IPowerModifier removed ? gainOf(removed) : 0;
+                return upgrade - stock;
+            });
         }
 
         private Engine? GetInstalledEngine()

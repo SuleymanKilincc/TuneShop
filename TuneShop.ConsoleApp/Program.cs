@@ -124,3 +124,26 @@ catch (InvalidOperationException ex)
 {
     Console.WriteLine($"Error: {ex.Message}");
 }
+
+// Turbo on a car that had none from the factory.
+Build build3 = new Build(car1);
+build3.AddPart(new Turbo
+{
+    Name = "Street Turbo Kit",
+    BoostBar = 0.8,
+    Weight = 25,
+    Price = 2500
+});
+
+Console.WriteLine(build3.GetTotalHorsepower());
+Console.WriteLine(build3.GetTotalTorque());
+Console.WriteLine(build3.GetTotalWeight());
+
+try
+{
+    var unsafeTurbo = new Turbo { Name = "Too Much", BoostBar = 5, Weight = 25, Price = 1 };
+}
+catch (ArgumentOutOfRangeException)
+{
+    Console.WriteLine("Rejected: boost out of range");
+}

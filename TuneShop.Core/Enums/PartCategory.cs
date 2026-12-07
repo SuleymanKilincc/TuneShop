@@ -4,6 +4,7 @@ namespace TuneShop.Core.Enums
     {
         Engine,
         Tire,
-        Brake
+        Brake,
+        Turbo
     }
 }
