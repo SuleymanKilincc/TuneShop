@@ -167,3 +167,13 @@ catch (InvalidOperationException ex) { Console.WriteLine(ex.Message); }
 
 try { build2.AddPart(intercooler); }
 catch (InvalidOperationException ex) { Console.WriteLine(ex.Message); }
+
+// Breathing upgrades on a car without a turbo.
+car1.AddStockPart(new Intake { Name = "Factory Airbox", IntakeType = IntakeType.Stock, Weight = 3, Price = 0 });
+
+Build build4 = new Build(car1);
+build4.AddPart(new Intake { Name = "Cold Air Kit", IntakeType = IntakeType.ColdAir, Weight = 4, Price = 350 });
+
+Console.WriteLine(build4.GetTotalHorsepower());
+Console.WriteLine(build4.GetTotalTorque());
+Console.WriteLine(build4.GetTotalWeight());
