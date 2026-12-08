@@ -193,3 +193,28 @@ Console.WriteLine(build4.GetTotalHorsepower());
 Console.WriteLine(build4.GetTotalTorque());
 Console.WriteLine(build4.GetTotalWeight());
 Console.WriteLine(build4.GetTotalPrice());
+
+// A faster gearbox changes shift time and weight, not engine power.
+car1.AddStockPart(new Transmission { Name = "Factory Manual", TransmissionType = TransmissionType.Manual, GearCount = 6, Weight = 45, Price = 0 });
+Build build5 = new Build(car1);
+
+if (build5.GetInstalledPart(PartCategory.Transmission) is Transmission factoryBox)
+    Console.WriteLine(factoryBox.ShiftTimeMs);
+
+build5.AddPart(new Transmission { Name = "Seven Speed DCT", TransmissionType = TransmissionType.DualClutch, GearCount = 7, Weight = 70, Price = 4000 });
+
+if (build5.GetInstalledPart(PartCategory.Transmission) is Transmission newBox)
+    Console.WriteLine(newBox.ShiftTimeMs);
+
+Console.WriteLine(build5.GetTotalHorsepower());
+Console.WriteLine(build5.GetTotalWeight());
+Console.WriteLine(build5.GetAveragePartScore());
+
+try
+{
+    var oneSpeed = new Transmission { Name = "One Speed", TransmissionType = TransmissionType.Manual, GearCount = 1, Weight = 20, Price = 1 };
+}
+catch (ArgumentOutOfRangeException)
+{
+    Console.WriteLine("Rejected: gear count out of range");
+}
