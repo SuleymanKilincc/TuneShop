@@ -7,6 +7,7 @@ namespace TuneShop.Core.Enums
         Brake,
         Turbo,
         Intercooler,
-        Intake
+        Intake,
+        Exhaust
     }
 }

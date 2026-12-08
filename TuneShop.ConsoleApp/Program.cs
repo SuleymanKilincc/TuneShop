@@ -177,3 +177,11 @@ build4.AddPart(new Intake { Name = "Cold Air Kit", IntakeType = IntakeType.ColdA
 Console.WriteLine(build4.GetTotalHorsepower());
 Console.WriteLine(build4.GetTotalTorque());
 Console.WriteLine(build4.GetTotalWeight());
+
+car1.AddStockPart(new Exhaust { Name = "Factory Exhaust", ExhaustType = ExhaustType.Stock, Weight = 28, Price = 0 });
+build4.AddPart(new Exhaust { Name = "Steel Cat-Back", ExhaustType = ExhaustType.CatBack, Weight = 18, Price = 1200 });
+
+Console.WriteLine(build4.GetTotalHorsepower());
+Console.WriteLine(build4.GetTotalTorque());
+Console.WriteLine(build4.GetTotalWeight());
+Console.WriteLine(build4.GetTotalPrice());
