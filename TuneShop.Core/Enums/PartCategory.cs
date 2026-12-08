@@ -8,6 +8,7 @@ namespace TuneShop.Core.Enums
         Turbo,
         Intercooler,
         Intake,
-        Exhaust
+        Exhaust,
+        EcuSoftware
     }
 }

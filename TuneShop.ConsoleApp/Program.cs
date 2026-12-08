@@ -185,3 +185,11 @@ Console.WriteLine(build4.GetTotalHorsepower());
 Console.WriteLine(build4.GetTotalTorque());
 Console.WriteLine(build4.GetTotalWeight());
 Console.WriteLine(build4.GetTotalPrice());
+
+// Software on top of the intake and exhaust.
+build4.AddPart(new EcuSoftware { Name = "Street Map", Stage = EcuStage.Stage1, Weight = 0, Price = 1500 });
+
+Console.WriteLine(build4.GetTotalHorsepower());
+Console.WriteLine(build4.GetTotalTorque());
+Console.WriteLine(build4.GetTotalWeight());
+Console.WriteLine(build4.GetTotalPrice());
