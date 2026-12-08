@@ -20,6 +20,8 @@ namespace TuneShop.Core.Models
 
         public void AddPart(Part part)
         {
+            EnsureRequirementIsMet(part);
+
             if (!_upgrades.TryAdd(part.Category, part))
                 throw new InvalidOperationException($"Build already has a part of type {part.Category}.");
         }
@@ -73,6 +75,11 @@ namespace TuneShop.Core.Models
             if (!_upgrades.TryGetValue(part.Category, out Part? installed) || installed != part)
                 throw new InvalidOperationException("Build does not contain the specified part.");
 
+            // Without a stock part to fall back on, nothing that depends on this slot may stay.
+            Part? dependent = Upgrades.FirstOrDefault(p => p.RequiredCategory == part.Category);
+            if (dependent != null && Vehicle.GetStockPart(part.Category) == null)
+                throw new InvalidOperationException($"Remove the {dependent.Category} first: it needs a {part.Category}.");
+
             _upgrades.Remove(part.Category);
         }
 
@@ -81,7 +88,14 @@ namespace TuneShop.Core.Models
             if (!_upgrades.ContainsKey(part.Category))
                 throw new InvalidOperationException($"Build does not contain a part of type {part.Category}.");
 
+            EnsureRequirementIsMet(part);
             _upgrades[part.Category] = part;
+        }
+
+        private void EnsureRequirementIsMet(Part part)
+        {
+            if (part.RequiredCategory is PartCategory required && GetInstalledPart(required) == null)
+                throw new InvalidOperationException($"{part.Category} needs a {required} on the car.");
         }
 
         // Factory figures already include the stock parts, so only the difference to them counts.

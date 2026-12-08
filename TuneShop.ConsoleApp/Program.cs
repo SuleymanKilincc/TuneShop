@@ -147,3 +147,23 @@ catch (ArgumentOutOfRangeException)
 {
     Console.WriteLine("Rejected: boost out of range");
 }
+
+// An intercooler only makes sense next to a turbo.
+var intercooler = new Intercooler
+{
+    Name = "Front Mount Intercooler",
+    TemperatureDropC = 40,
+    Weight = 8,
+    Price = 900
+};
+build3.AddPart(intercooler);
+
+Console.WriteLine(build3.GetTotalHorsepower());
+Console.WriteLine(build3.GetTotalTorque());
+Console.WriteLine(build3.GetTotalWeight());
+
+try { build3.RemovePart(build3.GetInstalledPart(PartCategory.Turbo)!); }
+catch (InvalidOperationException ex) { Console.WriteLine(ex.Message); }
+
+try { build2.AddPart(intercooler); }
+catch (InvalidOperationException ex) { Console.WriteLine(ex.Message); }

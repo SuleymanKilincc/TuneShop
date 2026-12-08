@@ -12,6 +12,9 @@ namespace TuneShop.Core.Parts
         // The slot this part occupies on a car. A build holds one part per slot.
         public abstract PartCategory Category { get; }
 
+        // Another slot that must be filled for this part to work; null when it stands alone.
+        public virtual PartCategory? RequiredCategory => null;
+
         public abstract string Describe();
         public abstract int CalculateScore();
     }

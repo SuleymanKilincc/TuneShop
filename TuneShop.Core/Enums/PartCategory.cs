@@ -5,6 +5,7 @@ namespace TuneShop.Core.Enums
         Engine,
         Tire,
         Brake,
-        Turbo
+        Turbo,
+        Intercooler
     }
 }
