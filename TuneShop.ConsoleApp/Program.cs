@@ -278,3 +278,22 @@ Console.WriteLine(build8.GetTotalPrice());
 
 build8.RemovePart(lightSeats);
 Console.WriteLine(build8.GetTotalWeight());
+
+// Paint costs money but must not drag the performance score down.
+Build build9 = new Build(car1);
+build9.AddPart(new Paint { Name = "Respray", Color = "Midnight Blue", Finish = PaintFinish.Metallic, Weight = 0, Price = 1500 });
+
+Console.WriteLine(build9.GetAveragePartScore());
+Console.WriteLine(build9.GetTotalPrice());
+
+build9.AddPart(coilover);
+Console.WriteLine(build9.GetAveragePartScore());
+
+try
+{
+    var noColor = new Paint { Name = "Blank", Color = " ", Finish = PaintFinish.Solid, Weight = 0, Price = 1 };
+}
+catch (ArgumentException)
+{
+    Console.WriteLine("Rejected: paint without a color");
+}

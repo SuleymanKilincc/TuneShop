@@ -13,6 +13,7 @@ namespace TuneShop.Core.Enums
         Transmission,
         Suspension,
         Wheel,
-        WeightReduction
+        WeightReduction,
+        Paint
     }
 }

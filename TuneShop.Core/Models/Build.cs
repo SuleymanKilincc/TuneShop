@@ -68,10 +68,12 @@ namespace TuneShop.Core.Models
 
         public int GetAveragePartScore()
         {
-            if (_upgrades.Count == 0)
+            // Cosmetic parts say nothing about performance, so they stay out of the average.
+            List<Part> performanceParts = Upgrades.Where(p => p is not CosmeticPart).ToList();
+            if (performanceParts.Count == 0)
                 return 0;
 
-            return (int)Math.Round(Upgrades.Average(p => p.CalculateScore()));
+            return (int)Math.Round(performanceParts.Average(p => p.CalculateScore()));
         }
 
         // Checked on the build as a whole instead of inside AddPart: wheels and tires are
