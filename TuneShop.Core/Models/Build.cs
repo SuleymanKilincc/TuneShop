@@ -49,15 +49,21 @@ namespace TuneShop.Core.Models
         public int GetTotalHorsepower()
         {
             int engineHorsepower = GetInstalledEngine()?.Horsepower ?? Vehicle.Horsepower;
-            double gain = GetGainPercent(m => m.PowerGainPercent);
+            double gain = GetGainPercent<IPowerModifier>(m => m.PowerGainPercent);
             return (int)Math.Round(engineHorsepower * (1 + gain / 100));
         }
 
         public int GetTotalTorque()
         {
             int engineTorque = GetInstalledEngine()?.Torque ?? Vehicle.Torque;
-            double gain = GetGainPercent(m => m.TorqueGainPercent);
+            double gain = GetGainPercent<IPowerModifier>(m => m.TorqueGainPercent);
             return (int)Math.Round(engineTorque * (1 + gain / 100));
+        }
+
+        // Cornering ability gained over the factory car.
+        public double GetHandlingGainPercent()
+        {
+            return GetGainPercent<IHandlingModifier>(m => m.HandlingGainPercent);
         }
 
         public int GetAveragePartScore()
@@ -99,12 +105,12 @@ namespace TuneShop.Core.Models
         }
 
         // Factory figures already include the stock parts, so only the difference to them counts.
-        private double GetGainPercent(Func<IPowerModifier, double> gainOf)
+        private double GetGainPercent<TModifier>(Func<TModifier, double> gainOf) where TModifier : class
         {
             return Upgrades.Sum(p =>
             {
-                double upgrade = p is IPowerModifier added ? gainOf(added) : 0;
-                double stock = Vehicle.GetStockPart(p.Category) is IPowerModifier removed ? gainOf(removed) : 0;
+                double upgrade = p is TModifier added ? gainOf(added) : 0;
+                double stock = Vehicle.GetStockPart(p.Category) is TModifier removed ? gainOf(removed) : 0;
                 return upgrade - stock;
             });
         }

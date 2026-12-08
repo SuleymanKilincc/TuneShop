@@ -218,3 +218,27 @@ catch (ArgumentOutOfRangeException)
 {
     Console.WriteLine("Rejected: gear count out of range");
 }
+
+// Suspension changes handling, not engine power.
+car1.AddStockPart(new Suspension { Name = "Factory Suspension", SuspensionType = SuspensionType.Stock, DropMm = 0, Weight = 40, Price = 0 });
+Build build6 = new Build(car1);
+
+var coilover = new Suspension { Name = "Street Coilovers", SuspensionType = SuspensionType.Coilover, DropMm = 40, Weight = 36, Price = 1800 };
+build6.AddPart(coilover);
+
+Console.WriteLine(build6.GetHandlingGainPercent());
+Console.WriteLine(build6.GetTotalHorsepower());
+Console.WriteLine(build6.GetTotalWeight());
+Console.WriteLine(build6.GetTotalPrice());
+
+build6.RemovePart(coilover);
+Console.WriteLine(build6.GetHandlingGainPercent());
+
+try
+{
+    var slammed = new Suspension { Name = "Too Low", SuspensionType = SuspensionType.Coilover, DropMm = 200, Weight = 36, Price = 1 };
+}
+catch (ArgumentOutOfRangeException)
+{
+    Console.WriteLine("Rejected: drop out of range");
+}

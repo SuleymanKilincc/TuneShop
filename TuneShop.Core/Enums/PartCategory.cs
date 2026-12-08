@@ -10,6 +10,7 @@ namespace TuneShop.Core.Enums
         Intake,
         Exhaust,
         EcuSoftware,
-        Transmission
+        Transmission,
+        Suspension
     }
 }
