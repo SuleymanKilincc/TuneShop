@@ -74,6 +74,22 @@ namespace TuneShop.Core.Models
             return (int)Math.Round(Upgrades.Average(p => p.CalculateScore()));
         }
 
+        // Checked on the build as a whole instead of inside AddPart: wheels and tires are
+        // often changed together, so one of them has to be allowed on first.
+        public IReadOnlyList<string> GetProblems()
+        {
+            List<string> problems = new List<string>();
+
+            if (GetInstalledPart(PartCategory.Wheel) is Wheel wheel
+                && GetInstalledPart(PartCategory.Tire) is Tire tire
+                && wheel.Diameter != tire.Diameter)
+            {
+                problems.Add($"{tire.Diameter} inch tires do not fit {wheel.Diameter} inch wheels.");
+            }
+
+            return problems;
+        }
+
         // Removing an upgrade puts the stock part back.
         public void RemovePart(Part part)
         {

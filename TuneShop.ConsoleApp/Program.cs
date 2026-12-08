@@ -242,3 +242,27 @@ catch (ArgumentOutOfRangeException)
 {
     Console.WriteLine("Rejected: drop out of range");
 }
+
+// Bigger wheels need tires of the same size.
+car1.AddStockPart(new Wheel { Name = "Factory Alloys", Material = WheelMaterial.Alloy, Diameter = 17, Weight = 40, Price = 0 });
+Build build7 = new Build(car1);
+build7.AddPart(new Wheel { Name = "Forged Set", Material = WheelMaterial.Forged, Diameter = 18, Weight = 34, Price = 3000 });
+
+foreach (string problem in build7.GetProblems())
+    Console.WriteLine(problem);
+
+build7.AddPart(new Tire { Name = "Sport 18", Width = 225, AspectRatio = 40, Diameter = 18, TireType = TireType.Sport, Weight = 19, Price = 800 });
+
+Console.WriteLine(build7.GetProblems().Count);
+Console.WriteLine(build7.GetHandlingGainPercent());
+Console.WriteLine(build7.GetTotalWeight());
+Console.WriteLine(build7.GetTotalPrice());
+
+try
+{
+    var tooBig = new Wheel { Name = "Too Big", Material = WheelMaterial.Alloy, Diameter = 30, Weight = 40, Price = 1 };
+}
+catch (ArgumentOutOfRangeException)
+{
+    Console.WriteLine("Rejected: wheel size out of range");
+}
