@@ -266,3 +266,15 @@ catch (ArgumentOutOfRangeException)
 {
     Console.WriteLine("Rejected: wheel size out of range");
 }
+
+// Stripping the interior: 60 kg comes out, 14 kg of bucket seats go back in.
+Build build8 = new Build(car1);
+var lightSeats = new WeightReduction { Name = "Bucket Seats", Level = WeightReductionLevel.Sport, Weight = 14, Price = 2200 };
+build8.AddPart(lightSeats);
+
+Console.WriteLine(build8.GetTotalWeight());
+Console.WriteLine(build8.GetTotalHorsepower());
+Console.WriteLine(build8.GetTotalPrice());
+
+build8.RemovePart(lightSeats);
+Console.WriteLine(build8.GetTotalWeight());

@@ -12,6 +12,7 @@ namespace TuneShop.Core.Enums
         EcuSoftware,
         Transmission,
         Suspension,
-        Wheel
+        Wheel,
+        WeightReduction
     }
 }

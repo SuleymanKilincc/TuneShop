@@ -35,7 +35,7 @@ namespace TuneShop.Core.Models
         public double GetTotalWeight()
         {
             // Vehicle.Weight already includes the stock parts, so a swap only adds the difference.
-            double difference = Upgrades.Sum(p => p.Weight - (Vehicle.GetStockPart(p.Category)?.Weight ?? 0));
+            double difference = Upgrades.Sum(p => p.Weight - (Vehicle.GetStockPart(p.Category)?.Weight ?? 0) - p.RemovedWeight);
             return Vehicle.Weight + difference;
         }
 

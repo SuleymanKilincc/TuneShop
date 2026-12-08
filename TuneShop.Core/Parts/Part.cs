@@ -15,6 +15,9 @@ namespace TuneShop.Core.Parts
         // Another slot that must be filled for this part to work; null when it stands alone.
         public virtual PartCategory? RequiredCategory => null;
 
+        // Factory weight this part takes out of the car without filling a stock slot.
+        public virtual double RemovedWeight => 0;
+
         public abstract string Describe();
         public abstract int CalculateScore();
     }
