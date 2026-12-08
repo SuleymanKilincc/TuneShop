@@ -297,3 +297,18 @@ catch (ArgumentException)
 {
     Console.WriteLine("Rejected: paint without a color");
 }
+
+// This car left the factory with a lip spoiler. Taking it off trades grip for speed.
+car1.AddStockPart(new Spoiler { Name = "Factory Lip", SpoilerType = SpoilerType.Lip, Weight = 3, Price = 0 });
+Build build10 = new Build(car1);
+build10.AddPart(new Spoiler { Name = "Spoiler Delete", SpoilerType = SpoilerType.None, Weight = 0, Price = 400 });
+
+Console.WriteLine(build10.GetHandlingGainPercent());
+Console.WriteLine(build10.GetTopSpeedChangePercent());
+Console.WriteLine(build10.GetTotalWeight());
+
+build10.ReplacePart(new Spoiler { Name = "Carbon GT Wing", SpoilerType = SpoilerType.GtWing, Weight = 8, Price = 1200 });
+
+Console.WriteLine(build10.GetHandlingGainPercent());
+Console.WriteLine(build10.GetTopSpeedChangePercent());
+Console.WriteLine(build10.GetTotalWeight());

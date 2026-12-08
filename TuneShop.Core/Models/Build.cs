@@ -66,6 +66,12 @@ namespace TuneShop.Core.Models
             return GetGainPercent<IHandlingModifier>(m => m.HandlingGainPercent);
         }
 
+        // Top speed compared with the factory car; negative when drag has been added.
+        public double GetTopSpeedChangePercent()
+        {
+            return GetGainPercent<ITopSpeedModifier>(m => m.TopSpeedChangePercent);
+        }
+
         public int GetAveragePartScore()
         {
             // Cosmetic parts say nothing about performance, so they stay out of the average.
