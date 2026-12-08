@@ -312,3 +312,21 @@ build10.ReplacePart(new Spoiler { Name = "Carbon GT Wing", SpoilerType = Spoiler
 Console.WriteLine(build10.GetHandlingGainPercent());
 Console.WriteLine(build10.GetTopSpeedChangePercent());
 Console.WriteLine(build10.GetTotalWeight());
+
+// Body kits are not all upgrades: the show kit only costs speed.
+car1.AddStockPart(new BodyKit { Name = "Factory Bumpers", BodyKitType = BodyKitType.Stock, Weight = 20, Price = 0 });
+Build build11 = new Build(car1);
+build11.AddPart(new BodyKit { Name = "Show Kit", BodyKitType = BodyKitType.Show, Weight = 30, Price = 1500 });
+
+Console.WriteLine(build11.GetHandlingGainPercent());
+Console.WriteLine(build11.GetTopSpeedChangePercent());
+
+build11.ReplacePart(new BodyKit { Name = "Splitter and Diffuser", BodyKitType = BodyKitType.Aero, Weight = 24, Price = 2500 });
+
+Console.WriteLine(build11.GetHandlingGainPercent());
+Console.WriteLine(build11.GetTopSpeedChangePercent());
+
+build11.ReplacePart(new BodyKit { Name = "Smooth Bumpers", BodyKitType = BodyKitType.LowDrag, Weight = 18, Price = 1800 });
+
+Console.WriteLine(build11.GetHandlingGainPercent());
+Console.WriteLine(build11.GetTopSpeedChangePercent());

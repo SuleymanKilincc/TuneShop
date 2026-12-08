@@ -15,6 +15,7 @@ namespace TuneShop.Core.Enums
         Wheel,
         WeightReduction,
         Paint,
-        Spoiler
+        Spoiler,
+        BodyKit
     }
 }
