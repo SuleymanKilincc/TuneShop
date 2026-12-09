@@ -18,5 +18,22 @@ namespace TuneShop.Core.Dyno
         public DynoPoint PeakPower => Points.MaxBy(p => p.Horsepower)!;
 
         public DynoPoint PeakTorque => Points.MaxBy(p => p.Torque)!;
+
+        // Torque between two measured points is a straight line; outside the curve it stays at the end value.
+        public double TorqueAt(double rpm)
+        {
+            if (rpm <= Points[0].Rpm)
+                return Points[0].Torque;
+            if (rpm >= RedlineRpm)
+                return Points[^1].Torque;
+
+            DynoPoint upper = Points.First(p => p.Rpm >= rpm);
+            DynoPoint lower = Points.Last(p => p.Rpm <= rpm);
+            if (upper.Rpm == lower.Rpm)
+                return lower.Torque;
+
+            double share = (rpm - lower.Rpm) / (upper.Rpm - lower.Rpm);
+            return lower.Torque + (upper.Torque - lower.Torque) * share;
+        }
     }
 }

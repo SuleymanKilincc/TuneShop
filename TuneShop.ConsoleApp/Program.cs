@@ -411,3 +411,17 @@ Console.WriteLine(gripBuild.GetGrip());
 gripBuild.ReplacePart(new Tire { Name = "Slicks", Diameter = 17, Width = 265, AspectRatio = 35, TireType = TireType.Race, Weight = 22, Price = 1800 });
 Console.WriteLine(gripBuild.GetGrip());
 Console.WriteLine(gripBuild.GetInstalledPart(PartCategory.Tire)!.Describe());
+
+// 0-100 km/h: engine curve, gears, shift time and tire traction all play a part.
+Console.WriteLine(PerformanceCalculator.CalculateZeroToHundredSeconds(stockBuild));
+Console.WriteLine(PerformanceCalculator.CalculateZeroToHundredSeconds(build13));
+Console.WriteLine(PerformanceCalculator.CalculateZeroToHundredSeconds(build5));
+Console.WriteLine(PerformanceCalculator.CalculateZeroToHundredSeconds(gripBuild));
+
+// A weak car never reaches 100 km/h.
+Vehicle weakCar = new Vehicle("City Mouse", 15, 30, 900, VehicleType.Street, 1990);
+Console.WriteLine(PerformanceCalculator.CalculateZeroToHundredSeconds(new Build(weakCar)) is null ? "Cannot reach 100 km/h" : "Reaches 100 km/h");
+
+// Power is wasted without grip: the turbo car with slick tires.
+build13.AddPart(new Tire { Name = "Slicks", Diameter = 17, Width = 265, AspectRatio = 35, TireType = TireType.Race, Weight = 22, Price = 1800 });
+Console.WriteLine(PerformanceCalculator.CalculateZeroToHundredSeconds(build13));
