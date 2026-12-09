@@ -1,4 +1,5 @@
-﻿using TuneShop.Core.Enums;
+﻿using TuneShop.Core.Dyno;
+using TuneShop.Core.Enums;
 using TuneShop.Core.Models;
 using TuneShop.Core.Parts;
 
@@ -366,3 +367,21 @@ build13.ReplacePart(new EcuSoftware { Name = "Stage 2 Map", Stage = EcuStage.Sta
 
 Console.WriteLine(build13.GetTotalHorsepower());
 Console.WriteLine(build13.GetTotalTorque());
+
+// Dyno run: the curve peaks exactly at the build's torque and horsepower.
+Build stockBuild = new Build(car1);
+DynoCurve stockCurve = DynoCalculator.Calculate(stockBuild);
+
+Console.WriteLine(stockCurve.RedlineRpm);
+Console.WriteLine($"{stockCurve.PeakPower.Horsepower} hp at {stockCurve.PeakPower.Rpm}");
+Console.WriteLine($"{stockCurve.PeakTorque.Torque} Nm at {stockCurve.PeakTorque.Rpm}");
+
+// Turbo build: torque comes earlier and the curve is fatter.
+DynoCurve turboCurve = DynoCalculator.Calculate(build13);
+
+Console.WriteLine(turboCurve.RedlineRpm);
+Console.WriteLine($"{turboCurve.PeakPower.Horsepower} hp at {turboCurve.PeakPower.Rpm}");
+Console.WriteLine($"{turboCurve.PeakTorque.Torque} Nm at {turboCurve.PeakTorque.Rpm}");
+
+foreach (DynoPoint point in stockCurve.Points.Where(p => p.Rpm % 1000 == 0))
+    Console.WriteLine($"{point.Rpm} rpm: {point.Horsepower} hp, {point.Torque} Nm");
