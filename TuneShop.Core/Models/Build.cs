@@ -66,17 +66,23 @@ namespace TuneShop.Core.Models
             return GetTotalPrice() + GetTotalLaborCost(hourlyRate);
         }
 
+        // A turbo from the factory counts too, so ask for what is on the car, not only the upgrades.
+        public bool HasTurbo()
+        {
+            return GetInstalledPart(PartCategory.Turbo) != null;
+        }
+
         public int GetTotalHorsepower()
         {
             int engineHorsepower = GetInstalledEngine()?.Horsepower ?? Vehicle.Horsepower;
-            double gain = GetGainPercent<IPowerModifier>(m => m.PowerGainPercent);
+            double gain = GetGainPercent<IPowerModifier>(m => m is IBuildAwarePowerModifier aware ? aware.GetPowerGainPercent(this) : m.PowerGainPercent);
             return (int)Math.Round(engineHorsepower * (1 + gain / 100));
         }
 
         public int GetTotalTorque()
         {
             int engineTorque = GetInstalledEngine()?.Torque ?? Vehicle.Torque;
-            double gain = GetGainPercent<IPowerModifier>(m => m.TorqueGainPercent);
+            double gain = GetGainPercent<IPowerModifier>(m => m is IBuildAwarePowerModifier aware ? aware.GetTorqueGainPercent(this) : m.TorqueGainPercent);
             return (int)Math.Round(engineTorque * (1 + gain / 100));
         }
 

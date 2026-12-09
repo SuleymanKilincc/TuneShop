@@ -349,3 +349,20 @@ catch (ArgumentOutOfRangeException) { Console.WriteLine("Rejected: negative hour
 
 try { var broken = new Spoiler { Name = "Broken", SpoilerType = SpoilerType.Lip, Weight = 1, Price = 1, LaborHours = -2 }; }
 catch (ArgumentOutOfRangeException) { Console.WriteLine("Rejected: negative labor hours"); }
+
+// The same ECU map gains much more with a turbo than without one.
+Build build13 = new Build(car1);
+build13.AddPart(new EcuSoftware { Name = "Stage 1 Map", Stage = EcuStage.Stage1, Weight = 0, Price = 1500 });
+
+Console.WriteLine(build13.GetTotalHorsepower());
+Console.WriteLine(build13.GetTotalTorque());
+
+build13.AddPart(new Turbo { Name = "Street Turbo Kit", BoostBar = 0.8, Weight = 25, Price = 2500 });
+
+Console.WriteLine(build13.GetTotalHorsepower());
+Console.WriteLine(build13.GetTotalTorque());
+
+build13.ReplacePart(new EcuSoftware { Name = "Stage 2 Map", Stage = EcuStage.Stage2, Weight = 0, Price = 2800 });
+
+Console.WriteLine(build13.GetTotalHorsepower());
+Console.WriteLine(build13.GetTotalTorque());
