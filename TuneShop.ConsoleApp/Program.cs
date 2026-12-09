@@ -330,3 +330,22 @@ build11.ReplacePart(new BodyKit { Name = "Smooth Bumpers", BodyKitType = BodyKit
 
 Console.WriteLine(build11.GetHandlingGainPercent());
 Console.WriteLine(build11.GetTopSpeedChangePercent());
+
+// Fitting takes shop time, charged by the hour on top of the parts.
+Build build12 = new Build(car1);
+build12.AddPart(new Turbo { Name = "Street Turbo Kit", BoostBar = 0.8, Weight = 25, Price = 2500, LaborHours = 12 });
+build12.AddPart(new Intercooler { Name = "Front Mount Intercooler", TemperatureDropC = 40, Weight = 8, Price = 900, LaborHours = 5.5m });
+
+Console.WriteLine(build12.GetTotalLaborHours());
+Console.WriteLine(build12.GetTotalLaborCost(40));
+Console.WriteLine(build12.GetGrandTotal(40));
+
+// A part with no labor hours set costs nothing to fit.
+build12.ReplacePart(new Intercooler { Name = "Bolt-on Intercooler", TemperatureDropC = 30, Weight = 6, Price = 700 });
+Console.WriteLine(build12.GetTotalLaborCost(40));
+
+try { build12.GetTotalLaborCost(-1); }
+catch (ArgumentOutOfRangeException) { Console.WriteLine("Rejected: negative hourly rate"); }
+
+try { var broken = new Spoiler { Name = "Broken", SpoilerType = SpoilerType.Lip, Weight = 1, Price = 1, LaborHours = -2 }; }
+catch (ArgumentOutOfRangeException) { Console.WriteLine("Rejected: negative labor hours"); }

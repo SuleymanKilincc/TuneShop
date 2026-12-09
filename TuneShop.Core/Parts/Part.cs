@@ -9,6 +9,19 @@ namespace TuneShop.Core.Parts
         public required decimal Price { get; set; }
         public required double Weight { get; set; }
 
+        // Shop time needed to fit this part. It is charged on top of the part's own price.
+        private decimal _laborHours;
+        public decimal LaborHours
+        {
+            get => _laborHours;
+            set
+            {
+                if (value < 0)
+                    throw new ArgumentOutOfRangeException(nameof(value), "Labor hours cannot be negative.");
+                _laborHours = value;
+            }
+        }
+
         // The slot this part occupies on a car. A build holds one part per slot.
         public abstract PartCategory Category { get; }
 

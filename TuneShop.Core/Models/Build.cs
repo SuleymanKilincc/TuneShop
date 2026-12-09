@@ -46,6 +46,26 @@ namespace TuneShop.Core.Models
             return totalPrice;
         }
 
+        public decimal GetTotalLaborHours()
+        {
+            // Only upgrades need fitting; the stock parts were fitted at the factory.
+            return Upgrades.Sum(p => p.LaborHours);
+        }
+
+        public decimal GetTotalLaborCost(decimal hourlyRate)
+        {
+            if (hourlyRate < 0)
+                throw new ArgumentOutOfRangeException(nameof(hourlyRate), "Hourly rate cannot be negative.");
+
+            return GetTotalLaborHours() * hourlyRate;
+        }
+
+        // What the customer pays: the parts plus the work to fit them.
+        public decimal GetGrandTotal(decimal hourlyRate)
+        {
+            return GetTotalPrice() + GetTotalLaborCost(hourlyRate);
+        }
+
         public int GetTotalHorsepower()
         {
             int engineHorsepower = GetInstalledEngine()?.Horsepower ?? Vehicle.Horsepower;
