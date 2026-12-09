@@ -27,6 +27,31 @@ namespace TuneShop.Core.Models
             }
         }
 
+        // Typical family car values; a vehicle with known figures sets its own.
+        private double _dragCoefficient = 0.32;
+        public double DragCoefficient
+        {
+            get => _dragCoefficient;
+            set
+            {
+                if (value <= 0 || value > 1.5)
+                    throw new ArgumentOutOfRangeException(nameof(value), "Drag coefficient must be above 0 and at most 1.5.");
+                _dragCoefficient = value;
+            }
+        }
+
+        private double _frontalAreaM2 = 2.2;
+        public double FrontalAreaM2
+        {
+            get => _frontalAreaM2;
+            set
+            {
+                if (value <= 0 || value > 10)
+                    throw new ArgumentOutOfRangeException(nameof(value), "Frontal area must be above 0 and at most 10 square meters.");
+                _frontalAreaM2 = value;
+            }
+        }
+
         public Vehicle(string model, int horsepower, int torque, double weight, VehicleType type, int year)
         {
             Model = model;

@@ -385,3 +385,15 @@ Console.WriteLine($"{turboCurve.PeakTorque.Torque} Nm at {turboCurve.PeakTorque.
 
 foreach (DynoPoint point in stockCurve.Points.Where(p => p.Rpm % 1000 == 0))
     Console.WriteLine($"{point.Rpm} rpm: {point.Horsepower} hp, {point.Torque} Nm");
+
+// Top speed from power, weight and drag.
+Console.WriteLine(PerformanceCalculator.CalculateTopSpeedKmh(stockBuild));
+Console.WriteLine(PerformanceCalculator.CalculateTopSpeedKmh(build13));
+Console.WriteLine(PerformanceCalculator.CalculateTopSpeedKmh(build11));
+
+// Same car with a slippery body: less drag, higher top speed.
+Vehicle slippery = new Vehicle("Slippery GT", 200, 250, 1250, VehicleType.Sport, 2018) { DragCoefficient = 0.26 };
+Console.WriteLine(PerformanceCalculator.CalculateTopSpeedKmh(new Build(slippery)));
+
+try { car1.DragCoefficient = 0; }
+catch (ArgumentOutOfRangeException) { Console.WriteLine("Rejected: drag coefficient out of range"); }
