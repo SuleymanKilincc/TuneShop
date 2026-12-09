@@ -11,11 +11,30 @@ namespace TuneShop.Core.Parts
 
         public override PartCategory Category => PartCategory.Tire;
 
+        // Friction between tire and road (1.0 means it can pull as hard sideways as the car weighs).
+        // Softer compounds grip more, and a wider tire adds a little: 0.001 per mm over 185 mm, at most 0.1.
+        public double GripCoefficient
+        {
+            get
+            {
+                double compound = TireType switch
+                {
+                    TireType.Street => 0.85,
+                    TireType.Sport => 1.0,
+                    TireType.Race => 1.2,
+                    _ => 0.8
+                };
+                double widthBonus = Math.Clamp((Width - 185) * 0.001, 0, 0.1);
+                return Math.Round(compound + widthBonus, 3);
+            }
+        }
+
         public override string Describe()
         {
-            return $"Tire: {Name}, {Width}/{AspectRatio}R{Diameter}, {TireType}, grip , {Price:C}, {Weight} kg";
-           
+            return $"Tire: {Name}, {Width}/{AspectRatio}R{Diameter}, {TireType}, grip {GripCoefficient:0.00}, {Price:C}, {Weight} kg";
         }
+
+
         public override int CalculateScore()
         {
             int typeBase = TireType switch

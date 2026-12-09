@@ -397,3 +397,17 @@ Console.WriteLine(PerformanceCalculator.CalculateTopSpeedKmh(new Build(slippery)
 
 try { car1.DragCoefficient = 0; }
 catch (ArgumentOutOfRangeException) { Console.WriteLine("Rejected: drag coefficient out of range"); }
+
+// Grip: tire compound and width first, then suspension, wheels and aero on top.
+Console.WriteLine(stockBuild.GetGrip());
+
+Build gripBuild = new Build(car1);
+gripBuild.AddPart(new Tire { Name = "Sport Tires", Diameter = 17, Width = 255, AspectRatio = 40, TireType = TireType.Sport, Weight = 20, Price = 900 });
+Console.WriteLine(gripBuild.GetGrip());
+
+gripBuild.AddPart(new Suspension { Name = "Track Coilovers", SuspensionType = SuspensionType.Coilover, DropMm = 30, Weight = 12, Price = 2200 });
+Console.WriteLine(gripBuild.GetGrip());
+
+gripBuild.ReplacePart(new Tire { Name = "Slicks", Diameter = 17, Width = 265, AspectRatio = 35, TireType = TireType.Race, Weight = 22, Price = 1800 });
+Console.WriteLine(gripBuild.GetGrip());
+Console.WriteLine(gripBuild.GetInstalledPart(PartCategory.Tire)!.Describe());

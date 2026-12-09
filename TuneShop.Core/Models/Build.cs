@@ -92,6 +92,14 @@ namespace TuneShop.Core.Models
             return GetGainPercent<IHandlingModifier>(m => m.HandlingGainPercent);
         }
 
+        // Cornering grip in g: what the tires hold, improved by everything that helps handling.
+        public double GetGrip()
+        {
+            const double NoTireGrip = 0.8;
+            double tireGrip = (GetInstalledPart(PartCategory.Tire) as Tire)?.GripCoefficient ?? NoTireGrip;
+            return Math.Round(tireGrip * (1 + GetHandlingGainPercent() / 100), 2);
+        }
+
         // Top speed compared with the factory car; negative when drag has been added.
         public double GetTopSpeedChangePercent()
         {
