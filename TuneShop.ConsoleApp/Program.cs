@@ -435,3 +435,10 @@ Console.WriteLine(PerformanceCalculator.CalculateBrakingDistanceMeters(brakeBuil
 
 brakeBuild.AddPart(new Tire { Name = "Slicks", Diameter = 17, Width = 265, AspectRatio = 35, TireType = TireType.Race, Weight = 22, Price = 1800 });
 Console.WriteLine(PerformanceCalculator.CalculateBrakingDistanceMeters(brakeBuild));
+
+// Performance class: one rating to compare builds at a glance.
+foreach (Build rated in new[] { stockBuild, build13, new Build(weakCar) })
+{
+    PerformanceRating rating = PerformanceCalculator.CalculateRating(rated);
+    Console.WriteLine($"{rated.Vehicle.Model}: {rating.Class} {rating.Index}");
+}

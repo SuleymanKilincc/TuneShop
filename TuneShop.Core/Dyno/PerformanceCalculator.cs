@@ -81,6 +81,40 @@ namespace TuneShop.Core.Dyno
             return null;
         }
 
+        // Combines the four road figures: acceleration 35%, top speed 25%, grip 25%, braking 15%.
+        public static PerformanceRating CalculateRating(Build build)
+        {
+            const double SlowestSeconds = 12; // also used for a car that never reaches 100 km/h
+
+            double acceleration = Score(CalculateZeroToHundredSeconds(build) ?? SlowestSeconds, SlowestSeconds, 2.5);
+            double topSpeed = Score(CalculateTopSpeedKmh(build), 120, 400);
+            double grip = Score(build.GetGrip(), 0.7, 1.6);
+            double braking = Score(CalculateBrakingDistanceMeters(build), 50, 25);
+
+            double total = acceleration * 0.35 + topSpeed * 0.25 + grip * 0.25 + braking * 0.15;
+            int index = (int)Math.Round(100 + total * 899);
+            return new PerformanceRating(index, GetClass(index));
+        }
+
+        // 0 at the worst value and 1 at the best one, whether "best" is the higher or the lower number.
+        private static double Score(double value, double worst, double best)
+        {
+            return Math.Clamp((value - worst) / (best - worst), 0, 1);
+        }
+
+        private static PerformanceClass GetClass(int index)
+        {
+            return index switch
+            {
+                >= 850 => PerformanceClass.X,
+                >= 700 => PerformanceClass.S,
+                >= 600 => PerformanceClass.A,
+                >= 500 => PerformanceClass.B,
+                >= 400 => PerformanceClass.C,
+                _ => PerformanceClass.D
+            };
+        }
+
         // Distance needed to stop from 100 km/h with the tires at their limit.
         public static double CalculateBrakingDistanceMeters(Build build)
         {
