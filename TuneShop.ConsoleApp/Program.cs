@@ -442,3 +442,17 @@ foreach (Build rated in new[] { stockBuild, build13, new Build(weakCar) })
     PerformanceRating rating = PerformanceCalculator.CalculateRating(rated);
     Console.WriteLine($"{rated.Vehicle.Model}: {rating.Class} {rating.Index}");
 }
+
+// Compatibility: a disc too big for the rim, and high boost without an intercooler.
+Build fitBuild = new Build(car1);
+fitBuild.AddPart(new Brake { Name = "Big Brake Kit", Diameter = 380, PadThickness = 15, RotorThickness = 32, BrakeType = BrakeType.Race, Weight = 18, Price = 3000 });
+fitBuild.AddPart(new Turbo { Name = "Big Turbo", BoostBar = 1.4, Weight = 30, Price = 4000 });
+
+foreach (string problem in fitBuild.GetProblems())
+    Console.WriteLine(problem);
+
+// Bigger wheels with matching tires and an intercooler solve both.
+fitBuild.AddPart(new Wheel { Name = "19 Inch Forged", Material = WheelMaterial.Forged, Diameter = 19, Weight = 38, Price = 3500 });
+fitBuild.AddPart(new Tire { Name = "19 Inch Sport", Diameter = 19, Width = 255, AspectRatio = 35, TireType = TireType.Sport, Weight = 23, Price = 1200 });
+fitBuild.AddPart(new Intercooler { Name = "Front Mount", TemperatureDropC = 40, Weight = 8, Price = 900 });
+Console.WriteLine($"Problems left: {fitBuild.GetProblems().Count}");

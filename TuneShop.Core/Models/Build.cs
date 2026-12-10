@@ -134,7 +134,41 @@ namespace TuneShop.Core.Models
                 problems.Add($"{tire.Diameter} inch tires do not fit {wheel.Diameter} inch wheels.");
             }
 
+            AddBrakeFitProblem(problems);
+            AddBoostProblem(problems);
+
             return problems;
+        }
+
+        // The disc sits inside the rim, and the caliper around it needs room too.
+        private void AddBrakeFitProblem(List<string> problems)
+        {
+            const double MmPerInch = 25.4;
+            const double CaliperClearanceMm = 60;
+
+            // Without a separate wheel part, the tire tells the rim size.
+            int? rim = (GetInstalledPart(PartCategory.Wheel) as Wheel)?.Diameter
+                ?? (GetInstalledPart(PartCategory.Tire) as Tire)?.Diameter;
+
+            if (GetInstalledPart(PartCategory.Brake) is Brake brake
+                && rim is int inches
+                && brake.Diameter > inches * MmPerInch - CaliperClearanceMm)
+            {
+                problems.Add($"{brake.Diameter} mm brake discs do not fit inside {inches} inch wheels.");
+            }
+        }
+
+        // Compressing air heats it up; above this boost the engine needs it cooled first.
+        private void AddBoostProblem(List<string> problems)
+        {
+            const double MaxBoostWithoutIntercoolerBar = 1.0;
+
+            if (GetInstalledPart(PartCategory.Turbo) is Turbo turbo
+                && turbo.BoostBar > MaxBoostWithoutIntercoolerBar
+                && GetInstalledPart(PartCategory.Intercooler) == null)
+            {
+                problems.Add($"{turbo.BoostBar} bar of boost needs an intercooler.");
+            }
         }
 
         // Removing an upgrade puts the stock part back.
