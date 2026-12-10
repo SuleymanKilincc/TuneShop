@@ -425,3 +425,13 @@ Console.WriteLine(PerformanceCalculator.CalculateZeroToHundredSeconds(new Build(
 // Power is wasted without grip: the turbo car with slick tires.
 build13.AddPart(new Tire { Name = "Slicks", Diameter = 17, Width = 265, AspectRatio = 35, TireType = TireType.Race, Weight = 22, Price = 1800 });
 Console.WriteLine(PerformanceCalculator.CalculateZeroToHundredSeconds(build13));
+
+// Braking from 100 km/h: tires decide most of it, brakes decide how much of the tire is used.
+Console.WriteLine(PerformanceCalculator.CalculateBrakingDistanceMeters(stockBuild));
+
+Build brakeBuild = new Build(car1);
+brakeBuild.AddPart(brake);
+Console.WriteLine(PerformanceCalculator.CalculateBrakingDistanceMeters(brakeBuild));
+
+brakeBuild.AddPart(new Tire { Name = "Slicks", Diameter = 17, Width = 265, AspectRatio = 35, TireType = TireType.Race, Weight = 22, Price = 1800 });
+Console.WriteLine(PerformanceCalculator.CalculateBrakingDistanceMeters(brakeBuild));

@@ -12,7 +12,24 @@ namespace TuneShop.Core.Parts
 
         public override PartCategory Category => PartCategory.Brake;
 
-    
+        // How hard these brakes can push the tires while slowing down, as a multiple of tire grip.
+        // Better pads and bigger discs help: 0.0005 for every mm over 300, between -0.03 and +0.05.
+        public double StoppingFactor
+        {
+            get
+            {
+                double pads = BrakeType switch
+                {
+                    BrakeType.Street => 1.10,
+                    BrakeType.Sport => 1.15,
+                    BrakeType.Race => 1.20,
+                    _ => 1.05
+                };
+                double discBonus = Math.Clamp((Diameter - 300) * 0.0005, -0.03, 0.05);
+                return Math.Round(pads + discBonus, 3);
+            }
+        }
+
         public override string Describe()
         {
             return $"Brake: {Name}, {Diameter} mm, pad thickness {PadThickness} mm, rotor thickness {RotorThickness} mm, {BrakeType}, {Price:C}, {Weight} kg";

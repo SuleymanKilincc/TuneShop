@@ -81,6 +81,16 @@ namespace TuneShop.Core.Dyno
             return null;
         }
 
+        // Distance needed to stop from 100 km/h with the tires at their limit.
+        public static double CalculateBrakingDistanceMeters(Build build)
+        {
+            const double NoBrakeFactor = 1.05;
+            double speed = 100 / 3.6;
+            double factor = (build.GetInstalledPart(PartCategory.Brake) as Brake)?.StoppingFactor ?? NoBrakeFactor;
+            double deceleration = build.GetTireGrip() * factor * Gravity;
+            return Math.Round(speed * speed / (2 * deceleration), 1);
+        }
+
         private static double GetResistance(Build build, double speed)
         {
             double dragFactor = 0.5 * AirDensity * build.Vehicle.DragCoefficient * build.Vehicle.FrontalAreaM2;
