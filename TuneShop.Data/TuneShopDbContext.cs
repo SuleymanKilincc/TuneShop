@@ -11,6 +11,7 @@ namespace TuneShop.Data
         }
 
         public DbSet<Customer> Customers => Set<Customer>();
+        public DbSet<Vehicle> Vehicles => Set<Vehicle>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -22,6 +23,14 @@ namespace TuneShop.Data
 
                 // The shop looks customers up by phone, so the same number cannot be saved twice.
                 customer.HasIndex(c => c.Phone).IsUnique();
+            });
+
+            modelBuilder.Entity<Vehicle>(vehicle =>
+            {
+                vehicle.Property(v => v.Model).HasMaxLength(100);
+
+                // Saved as text ("Sport") so the table can be read without knowing the numbers.
+                vehicle.Property(v => v.Type).HasConversion<string>().HasMaxLength(20);
             });
         }
     }
