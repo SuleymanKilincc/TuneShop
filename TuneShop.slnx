@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="TuneShop.ConsoleApp/TuneShop.ConsoleApp.csproj" />
   <Project Path="TuneShop.Core/TuneShop.Core.csproj" />
+  <Project Path="TuneShop.Data/TuneShop.Data.csproj" />
   <Project Path="TuneShop.Tests/TuneShop.Tests.csproj" />
 </Solution>
