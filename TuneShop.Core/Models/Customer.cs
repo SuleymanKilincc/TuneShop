@@ -19,15 +19,17 @@ namespace TuneShop.Core.Models
             }
         }
 
+        // Only the digits are kept, so "0555 123 45 67" and "05551234567" count as the same number.
         private string _phone = "";
         public required string Phone
         {
             get => _phone;
             set
             {
-                if (value == null || value.Count(char.IsDigit) < MinPhoneDigits)
+                string digits = new string((value ?? "").Where(char.IsDigit).ToArray());
+                if (digits.Length < MinPhoneDigits)
                     throw new ArgumentException($"Phone number needs at least {MinPhoneDigits} digits.", nameof(value));
-                _phone = value.Trim();
+                _phone = digits;
             }
         }
 
