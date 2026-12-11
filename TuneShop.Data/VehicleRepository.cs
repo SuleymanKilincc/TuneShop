@@ -52,6 +52,9 @@ namespace TuneShop.Data
             Vehicle vehicle = db.Vehicles.Find(id)
                 ?? throw new InvalidOperationException("Vehicle not found.");
 
+            if (db.CustomerVehicles.Any(c => c.VehicleId == id))
+                throw new InvalidOperationException("This model cannot be deleted: a customer owns one.");
+
             db.Vehicles.Remove(vehicle);
             db.SaveChanges();
         }

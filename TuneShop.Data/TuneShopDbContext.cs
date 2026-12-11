@@ -12,6 +12,7 @@ namespace TuneShop.Data
 
         public DbSet<Customer> Customers => Set<Customer>();
         public DbSet<Vehicle> Vehicles => Set<Vehicle>();
+        public DbSet<CustomerVehicle> CustomerVehicles => Set<CustomerVehicle>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -31,6 +32,18 @@ namespace TuneShop.Data
 
                 // Saved as text ("Sport") so the table can be read without knowing the numbers.
                 vehicle.Property(v => v.Type).HasConversion<string>().HasMaxLength(20);
+            });
+
+            modelBuilder.Entity<CustomerVehicle>(car =>
+            {
+                car.Property(c => c.Plate).HasMaxLength(10);
+                car.HasIndex(c => c.Plate).IsUnique();
+
+                // Deleting a customer removes their cars too.
+                car.HasOne(c => c.Customer).WithMany().HasForeignKey(c => c.CustomerId).OnDelete(DeleteBehavior.Cascade);
+
+                // A catalog model cannot be deleted while someone owns one.
+                car.HasOne(c => c.Vehicle).WithMany().HasForeignKey(c => c.VehicleId).OnDelete(DeleteBehavior.Restrict);
             });
         }
     }
