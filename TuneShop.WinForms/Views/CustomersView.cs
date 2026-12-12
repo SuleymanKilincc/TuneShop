@@ -12,21 +12,32 @@ public class CustomersView : XtraUserControl
 {
     private readonly ICustomerRepository _customers;
 
+    private readonly ICustomerVehicleRepository _cars;
+    private readonly IVehicleRepository _models;
+
     private readonly GridControl _grid = new GridControl();
     private readonly GridView _view = new GridView();
+    private readonly GridControl _carGrid;
+    private readonly GridView _carView;
+    private readonly LabelControl _carTitle = new LabelControl();
     private readonly TextEdit _search = new TextEdit();
     private readonly LabelControl _count = new LabelControl();
     private readonly System.Windows.Forms.Timer _searchDelay = new System.Windows.Forms.Timer { Interval = 250 };
 
-    public CustomersView() : this(new CustomerRepository())
+    public CustomersView() : this(new CustomerRepository(), new CustomerVehicleRepository(), new VehicleRepository())
     {
     }
 
-    public CustomersView(ICustomerRepository customers)
+    public CustomersView(ICustomerRepository customers, ICustomerVehicleRepository cars, IVehicleRepository models)
     {
         _customers = customers;
+        _cars = cars;
+        _models = models;
+        (_carGrid, _carView) = Ui.CreateGrid();
+
         BuildToolbar();
         BuildGrid();
+        BuildCarPanel();
 
         _searchDelay.Tick += (_, _) =>
         {
@@ -89,9 +100,120 @@ public class CustomersView : XtraUserControl
                 e.DisplayText = created.ToLocalTime().ToString("dd.MM.yyyy HH:mm");
         };
 
-        // The container is added first so the toolbar (added before) keeps its place at the top.
-        Controls.Add(_grid);
-        Controls.SetChildIndex(_grid, 0);
+        _view.FocusedRowChanged += (_, _) => ShowCars();
+    }
+
+    // Under the customers: the cars of the selected customer, with add and remove.
+    private void BuildCarPanel()
+    {
+        var bar = new PanelControl { Dock = DockStyle.Top, Height = 52, BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
+        _carTitle.Location = new Point(8, 16);
+        _carTitle.AutoSizeMode = LabelAutoSizeMode.None;
+        _carTitle.Size = new Size(380, 22);
+        _carTitle.Appearance.Font = new Font("Segoe UI Semibold", 10F);
+        _carTitle.Appearance.ForeColor = Theme.Accent;
+
+        SimpleButton add = Ui.Button("Araç ekle", 400, 120);
+        SimpleButton remove = Ui.Button("Aracı sil", 530, 120);
+        add.Location = new Point(400, 9);
+        remove.Location = new Point(530, 9);
+        add.Click += (_, _) => AddCar();
+        remove.Click += (_, _) => RemoveCar();
+        bar.Controls.AddRange(new Control[] { _carTitle, add, remove });
+
+        var split = new SplitContainerControl
+        {
+            Dock = DockStyle.Fill,
+            Horizontal = false,
+            SplitterPosition = 300,
+            FixedPanel = SplitFixedPanel.None
+        };
+        split.Panel1.Controls.Add(_grid);
+        split.Panel2.Controls.Add(_carGrid);
+        split.Panel2.Controls.Add(bar);
+        // The bar was added last, so it is laid out first and sits above the car grid.
+
+        Controls.Add(split);
+        Controls.SetChildIndex(split, 0);
+    }
+
+    private void ShowCars()
+    {
+        Customer? customer = Selected();
+        _carTitle.Text = customer == null ? "Müşterinin araçları" : $"{customer.FullName} - araçları";
+
+        var rows = new List<CarRow>();
+        if (customer != null)
+            Ui.Run(() => rows = _cars.GetByCustomer(customer.Id).Select(c => new CarRow(c)).ToList());
+
+        _carGrid.DataSource = rows;
+        _carView.PopulateColumns();
+        if (_carView.Columns.Count == 0)
+            return;
+        _carView.Columns[nameof(CarRow.Id)].Visible = false;
+        _carView.Columns[nameof(CarRow.Plate)].Caption = "Plaka";
+        _carView.Columns[nameof(CarRow.Model)].Caption = "Model";
+        _carView.Columns[nameof(CarRow.Year)].Caption = "Yıl";
+        _carView.Columns[nameof(CarRow.Horsepower)].Caption = "Güç (hp)";
+        _carView.Columns[nameof(CarRow.Plate)].Width = 140;
+        _carView.Columns[nameof(CarRow.Model)].Width = 240;
+        _carView.Columns[nameof(CarRow.Year)].Width = 80;
+        _carView.Columns[nameof(CarRow.Horsepower)].Width = 100;
+    }
+
+    private void AddCar()
+    {
+        Customer? customer = Selected();
+        if (customer == null)
+        {
+            Ui.Info("Önce listeden bir müşteri seçin.");
+            return;
+        }
+
+        IReadOnlyList<Vehicle> models = new List<Vehicle>();
+        if (!Ui.Run(() => models = _models.GetAll()))
+            return;
+
+        using var dialog = new CarEditForm(customer.Id, models);
+        if (dialog.ShowDialog(this) != DialogResult.OK || dialog.Saved == null)
+            return;
+
+        CustomerVehicle saved = dialog.Saved;
+        if (Ui.Run(() => _cars.Add(saved)))
+            ShowCars();
+    }
+
+    private void RemoveCar()
+    {
+        if (_carView.GetFocusedRow() is not CarRow car)
+        {
+            Ui.Info("Önce listeden bir araç seçin.");
+            return;
+        }
+
+        if (!Ui.Confirm($"{car.Plate} plakalı araç silinsin mi?"))
+            return;
+
+        if (Ui.Run(() => _cars.Delete(car.Id)))
+            ShowCars();
+    }
+
+    private sealed class CarRow
+    {
+        public int Id { get; }
+        public string Plate { get; }
+        public string Model { get; }
+        public int Year { get; }
+        public int Horsepower { get; }
+
+        public CarRow(CustomerVehicle car)
+        {
+            Id = car.Id;
+            Plate = car.Plate;
+            Model = car.Vehicle?.Model ?? "";
+            Year = car.Vehicle?.Year ?? 0;
+            Horsepower = car.Vehicle?.Horsepower ?? 0;
+        }
     }
 
     private void Reload(int? selectId = null)
@@ -111,6 +233,7 @@ public class CustomersView : XtraUserControl
                 if (row >= 0)
                     _view.FocusedRowHandle = _view.GetRowHandle(row);
             }
+            ShowCars();
         });
     }
 
