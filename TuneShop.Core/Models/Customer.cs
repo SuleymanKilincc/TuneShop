@@ -3,7 +3,7 @@ namespace TuneShop.Core.Models
     // The person who brings a car to the shop.
     public class Customer
     {
-        private const int MinPhoneDigits = 10;
+        public const int MinPhoneDigits = 10;
 
         public int Id { get; set; }
 
