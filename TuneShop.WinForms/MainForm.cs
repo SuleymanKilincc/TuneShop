@@ -1,3 +1,4 @@
+using DevExpress.Utils.Animation;
 using DevExpress.XtraBars.Navigation;
 using DevExpress.XtraEditors;
 using TuneShop.WinForms.Views;
@@ -19,7 +20,8 @@ public class MainForm : XtraForm
     {
         Text = "TuneShop - Modifiye Atölyesi";
         Size = new Size(1280, 800);
-        MinimumSize = new Size(1000, 640);
+        MinimumSize = new Size(1200, 700);
+        WindowState = FormWindowState.Maximized;   // use the whole screen: the screens are laid out to fit without scrolling
         StartPosition = FormStartPosition.CenterScreen;
 
         // Docking order: the control added last is placed first. The title band goes first so it
@@ -28,10 +30,10 @@ public class MainForm : XtraForm
         BuildMenu();
         BuildHeader();
 
-        AddScreen("Müşteriler", () => new CustomersView());
-        AddScreen("Araç Kataloğu", () => new VehiclesView());
-        AddScreen("Parça Kataloğu", () => new PartsView());
-        AddScreen("Modifiye Atölyesi", () => new TuningView());
+        AddScreen("Müşteriler", IconKind.Customers, () => new CustomersView());
+        AddScreen("Araç Kataloğu", IconKind.Vehicles, () => new VehiclesView());
+        AddScreen("Parça Kataloğu", IconKind.Catalog, () => new PartsView());
+        AddScreen("Modifiye Atölyesi", IconKind.Workshop, () => new TuningView());
 
         Load += (_, _) => Open("Müşteriler");
     }
@@ -89,14 +91,15 @@ public class MainForm : XtraForm
         Controls.Add(_content);
     }
 
-    private void AddScreen(string name, Func<Control> create)
+    private void AddScreen(string name, IconKind icon, Func<Control> create)
     {
         _factories[name] = create;
         _menu.Elements.Add(new AccordionControlElement
         {
             Text = name,
             Tag = name,
-            Style = ElementStyle.Item
+            Style = ElementStyle.Item,
+            ImageOptions = { Image = Icons.Render(icon, 20, Color.FromArgb(220, 220, 220)) }
         });
     }
 
@@ -109,9 +112,22 @@ public class MainForm : XtraForm
             _views[name] = view;
         }
 
+        // The old screen slides out and the new one fades in. The transition takes a picture of the area
+        // before and after the swap, so the swap itself is done between Start and End.
+        bool first = _content.Controls.Count == 0;
+        var transition = new TransitionManager();
+        if (!first)
+        {
+            transition.Transitions.Add(new Transition { Control = _content, TransitionType = new SlideFadeTransition { Parameters = { EffectOptions = PushEffectOptions.FromRight } } });
+            transition.StartTransition(_content);
+        }
+
         _content.Controls.Clear();
         _content.Controls.Add(view);
         _pageTitle.Text = name;
+
+        if (!first)
+            transition.EndTransition();
 
         AccordionControlElement? item = _menu.Elements.FirstOrDefault(e => e.Tag as string == name);
         if (item != null)
