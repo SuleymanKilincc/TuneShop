@@ -30,6 +30,7 @@ public class MainForm : XtraForm
 
         AddScreen("Müşteriler", () => new CustomersView());
         AddScreen("Araç Kataloğu", () => new VehiclesView());
+        AddScreen("Parça Kataloğu", () => new PartsView());
 
         Load += (_, _) => Open("Müşteriler");
     }
