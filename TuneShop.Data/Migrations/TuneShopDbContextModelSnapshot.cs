@@ -127,6 +127,270 @@ namespace TuneShop.Data.Migrations
                     b.ToTable("Vehicles");
                 });
 
+            modelBuilder.Entity("TuneShop.Core.Parts.Part", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("LaborHours")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("PartType")
+                        .IsRequired()
+                        .HasMaxLength(21)
+                        .HasColumnType("character varying(21)");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.Property<double>("Weight")
+                        .HasColumnType("double precision");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Parts");
+
+                    b.HasDiscriminator<string>("PartType").HasValue("Part");
+
+                    b.UseTphMappingStrategy();
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.BodyKit", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<string>("BodyKitType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasDiscriminator().HasValue("BodyKit");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Brake", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<string>("BrakeType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int>("Diameter")
+                        .HasColumnType("integer")
+                        .HasColumnName("DiscDiameterMm");
+
+                    b.Property<int>("PadThickness")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RotorThickness")
+                        .HasColumnType("integer");
+
+                    b.HasDiscriminator().HasValue("Brake");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.EcuSoftware", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<string>("Stage")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasDiscriminator().HasValue("EcuSoftware");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Engine", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<int>("Cylinders")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("DisplacementCc")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("FuelType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int>("Horsepower")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("MaxRpm")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Torque")
+                        .HasColumnType("integer");
+
+                    b.HasDiscriminator().HasValue("Engine");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Exhaust", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<string>("ExhaustType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasDiscriminator().HasValue("Exhaust");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Intake", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<string>("IntakeType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasDiscriminator().HasValue("Intake");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Intercooler", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<double>("TemperatureDropC")
+                        .HasColumnType("double precision");
+
+                    b.HasDiscriminator().HasValue("Intercooler");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Paint", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Finish")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasDiscriminator().HasValue("Paint");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Spoiler", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<string>("SpoilerType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasDiscriminator().HasValue("Spoiler");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Suspension", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<int>("DropMm")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("SuspensionType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasDiscriminator().HasValue("Suspension");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Tire", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<int>("AspectRatio")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Diameter")
+                        .HasColumnType("integer")
+                        .HasColumnName("TireDiameterInch");
+
+                    b.Property<string>("TireType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int>("Width")
+                        .HasColumnType("integer");
+
+                    b.HasDiscriminator().HasValue("Tire");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Transmission", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<int>("GearCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TransmissionType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasDiscriminator().HasValue("Transmission");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Turbo", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<double>("BoostBar")
+                        .HasColumnType("double precision");
+
+                    b.HasDiscriminator().HasValue("Turbo");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.WeightReduction", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<string>("Level")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasDiscriminator().HasValue("WeightReduction");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Wheel", b =>
+                {
+                    b.HasBaseType("TuneShop.Core.Parts.Part");
+
+                    b.Property<int>("Diameter")
+                        .HasColumnType("integer")
+                        .HasColumnName("WheelDiameterInch");
+
+                    b.Property<string>("Material")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasDiscriminator().HasValue("Wheel");
+                });
+
             modelBuilder.Entity("TuneShop.Core.Models.CustomerVehicle", b =>
                 {
                     b.HasOne("TuneShop.Core.Models.Customer", "Customer")

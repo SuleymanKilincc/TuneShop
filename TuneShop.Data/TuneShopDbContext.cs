@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TuneShop.Core.Models;
+using TuneShop.Core.Parts;
 
 namespace TuneShop.Data
 {
@@ -13,6 +14,7 @@ namespace TuneShop.Data
         public DbSet<Customer> Customers => Set<Customer>();
         public DbSet<Vehicle> Vehicles => Set<Vehicle>();
         public DbSet<CustomerVehicle> CustomerVehicles => Set<CustomerVehicle>();
+        public DbSet<Part> Parts => Set<Part>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -45,6 +47,8 @@ namespace TuneShop.Data
                 // A catalog model cannot be deleted while someone owns one.
                 car.HasOne(c => c.Vehicle).WithMany().HasForeignKey(c => c.VehicleId).OnDelete(DeleteBehavior.Restrict);
             });
+
+            modelBuilder.MapParts();
         }
     }
 }
