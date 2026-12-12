@@ -13,8 +13,8 @@ public class DynoView : XtraUserControl
     private static readonly Color PowerColor = Theme.Accent;
     private static readonly Color TorqueColor = Color.FromArgb(64, 160, 255);
 
-    private readonly Dial _power = new Dial("Güç", "hp");
-    private readonly Dial _torque = new Dial("Tork", "Nm");
+    private readonly Dial _power = new Dial("Tepe güç", "hp");
+    private readonly Dial _torque = new Dial("Tepe tork", "Nm");
     private readonly Dial _rpm = new Dial("Devir sınırı", "rpm");
     private readonly ChartControl _chart = new ChartControl();
 
@@ -26,12 +26,15 @@ public class DynoView : XtraUserControl
 
     private void BuildDials()
     {
-        var row = new TableLayoutPanel { Dock = DockStyle.Top, Height = 200, ColumnCount = 3, RowCount = 1 };
+        var row = new TableLayoutPanel { Dock = DockStyle.Top, Height = 190, ColumnCount = 3, RowCount = 1 };
         for (int i = 0; i < 3; i++)
             row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / 3));
         row.Controls.Add(_power.Panel, 0, 0);
         row.Controls.Add(_torque.Panel, 1, 0);
         row.Controls.Add(_rpm.Panel, 2, 0);
+
+        // On a short window the dials give some height back to the chart.
+        Resize += (_, _) => row.Height = Math.Clamp((int)(Height * 0.42), 150, 210);
 
         Controls.Add(row);
     }
@@ -41,6 +44,8 @@ public class DynoView : XtraUserControl
         _chart.Dock = DockStyle.Fill;
         _chart.Legend.Visibility = DevExpress.Utils.DefaultBoolean.True;
         _chart.Legend.Direction = LegendDirection.LeftToRight;
+        _chart.Legend.Font = new Font("Segoe UI", 8F);
+        _chart.Legend.Margins.All = 2;
         _chart.Legend.AlignmentHorizontal = LegendAlignmentHorizontal.Center;
         _chart.Legend.AlignmentVertical = LegendAlignmentVertical.TopOutside;
         _chart.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
@@ -66,7 +71,7 @@ public class DynoView : XtraUserControl
             $"@ {now.PeakPower.Rpm} rpm");
         _torque.Set(now.PeakTorque.Torque, Math.Max(factory.PeakTorque.Torque * 2.5, now.PeakTorque.Torque * 1.15), 100,
             $"@ {now.PeakTorque.Rpm} rpm");
-        _rpm.Set(now.RedlineRpm, Math.Max(10000, now.RedlineRpm * 1.15), 1000, "kırmızı çizgi");
+        _rpm.Set(now.RedlineRpm, Math.Max(10000, now.RedlineRpm * 1.15), 1000, "");
 
         DrawChart(stock, now);
     }
@@ -137,12 +142,14 @@ public class DynoView : XtraUserControl
         private readonly LabelControl _value = new LabelControl();
         private readonly LabelControl _note = new LabelControl();
         private readonly string _unit;
+        private readonly string _caption;
 
         public Control Panel { get; }
 
         public Dial(string caption, string unit)
         {
             _unit = unit;
+            _caption = caption;
 
             var circular = new CircularGauge();
             circular.AddDefaultElements();
@@ -152,6 +159,9 @@ public class DynoView : XtraUserControl
             _scale.MaxValue = 100;
             _scale.MajorTickCount = 6;
             _scale.MinorTickCount = 4;
+            // The needle glides to its new value with a little overshoot, like a real gauge.
+            _scale.EasingMode = DevExpress.XtraGauges.Core.Model.EasingMode.EaseOut;
+            _scale.EasingFunction = new DevExpress.XtraGauges.Core.Model.BackEase();
             // A black dial with light numbers and ticks and an orange needle, to match the dark skin.
             var light = new DevExpress.XtraGauges.Core.Drawing.SolidBrushObject(Color.FromArgb(235, 235, 235));
             circular.Needles[0].ShapeType = DevExpress.XtraGauges.Core.Model.NeedleShapeType.CircularFull_Style3;
@@ -162,10 +172,6 @@ public class DynoView : XtraUserControl
             _scale.AppearanceMinorTickmark.ContentBrush = light;
             _gauge.Gauges.Add(circular);
             _gauge.Dock = DockStyle.Fill;
-
-            var title = new LabelControl { Text = caption, Dock = DockStyle.Top, AutoSizeMode = LabelAutoSizeMode.None, Height = 24 };
-            title.Appearance.Font = new Font("Segoe UI Semibold", 10F);
-            title.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
 
             _note.Dock = DockStyle.Bottom;
             _note.AutoSizeMode = LabelAutoSizeMode.None;
@@ -184,7 +190,6 @@ public class DynoView : XtraUserControl
             panel.Controls.Add(_gauge);
             panel.Controls.Add(_note);
             panel.Controls.Add(_value);
-            panel.Controls.Add(title);
             Panel = panel;
         }
 
@@ -195,14 +200,14 @@ public class DynoView : XtraUserControl
             _scale.MajorTickCount = (int)Math.Min(11, _scale.MaxValue / round + 1);
             _scale.Value = (float)value;
             _value.Text = $"{value:0} {_unit}";
-            _note.Text = note;
+            _note.Text = note.Length == 0 ? _caption : $"{_caption} {note}";
         }
 
         public void Clear()
         {
             _scale.Value = 0;
             _value.Text = "-";
-            _note.Text = "";
+            _note.Text = _caption;
         }
     }
 }
