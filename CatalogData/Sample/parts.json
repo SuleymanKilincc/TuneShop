@@ -1,0 +1,60 @@
+[
+  { "type": "Engine", "name": "Zephra 2.0 Inline-4", "price": 12000, "weight": 145, "laborHours": 14, "cylinders": 4, "displacementCc": 1998, "horsepower": 160, "torque": 200, "maxRpm": 7000, "fuelType": "Petrol" },
+  { "type": "Engine", "name": "Zephra 3.0 Inline-6", "price": 28000, "weight": 175, "laborHours": 20, "cylinders": 6, "displacementCc": 2998, "horsepower": 300, "torque": 380, "maxRpm": 7200, "fuelType": "Petrol" },
+  { "type": "Engine", "name": "Tarkon 5.0 V8",       "price": 38000, "weight": 215, "laborHours": 24, "cylinders": 8, "displacementCc": 4999, "horsepower": 450, "torque": 560, "maxRpm": 6800, "fuelType": "Petrol" },
+
+  { "type": "Turbo", "name": "Quillon Small Turbo",  "price": 1800, "weight": 14, "laborHours": 6,  "boostBar": 0.6 },
+  { "type": "Turbo", "name": "Quillon Medium Turbo", "price": 3200, "weight": 17, "laborHours": 8,  "boostBar": 1.0 },
+  { "type": "Turbo", "name": "Quillon Large Turbo",  "price": 5600, "weight": 21, "laborHours": 10, "boostBar": 1.6 },
+
+  { "type": "Intercooler", "name": "Dravik Street Intercooler", "price": 900,  "weight": 6, "laborHours": 3, "temperatureDropC": 25 },
+  { "type": "Intercooler", "name": "Dravik Race Intercooler",   "price": 2100, "weight": 9, "laborHours": 4, "temperatureDropC": 45 },
+
+  { "type": "Intake", "name": "Solen Panel Filter", "price": 120, "weight": 0.5, "laborHours": 0.5, "intakeType": "PanelFilter" },
+  { "type": "Intake", "name": "Solen Cold Air Kit", "price": 380, "weight": 2,   "laborHours": 1.5, "intakeType": "ColdAir" },
+
+  { "type": "Exhaust", "name": "Tarkon Axle-Back", "price": 600,  "weight": 6,  "laborHours": 1.5, "exhaustType": "AxleBack" },
+  { "type": "Exhaust", "name": "Tarkon Cat-Back",  "price": 1500, "weight": 14, "laborHours": 2.5, "exhaustType": "CatBack" },
+  { "type": "Exhaust", "name": "Tarkon Full System", "price": 3200, "weight": 22, "laborHours": 5, "exhaustType": "FullSystem" },
+
+  { "type": "EcuSoftware", "name": "Marlow Stage 1 Map", "price": 800,  "weight": 0, "laborHours": 1.5, "stage": "Stage1" },
+  { "type": "EcuSoftware", "name": "Marlow Stage 2 Map", "price": 1800, "weight": 0, "laborHours": 3,   "stage": "Stage2" },
+
+  { "type": "Transmission", "name": "Orlan 6-Speed Manual",         "price": 4500,  "weight": 45, "laborHours": 8,  "transmissionType": "Manual",     "gearCount": 6 },
+  { "type": "Transmission", "name": "Orlan 8-Speed Automatic",      "price": 9000,  "weight": 70, "laborHours": 10, "transmissionType": "Automatic",  "gearCount": 8 },
+  { "type": "Transmission", "name": "Orlan 7-Speed Dual Clutch",    "price": 14000, "weight": 75, "laborHours": 12, "transmissionType": "DualClutch", "gearCount": 7 },
+
+  { "type": "Suspension", "name": "Solen Lowering Springs", "price": 700,  "weight": 8,  "laborHours": 3, "suspensionType": "LoweringSprings", "dropMm": 30 },
+  { "type": "Suspension", "name": "Solen Coilover Kit",     "price": 3800, "weight": 26, "laborHours": 6, "suspensionType": "Coilover",        "dropMm": 50 },
+
+  { "type": "Brake", "name": "Zephra Street Brakes", "price": 1400, "weight": 16, "laborHours": 2.5, "diameter": 300, "padThickness": 10, "rotorThickness": 22, "brakeType": "Street" },
+  { "type": "Brake", "name": "Zephra Sport Brakes",  "price": 3600, "weight": 20, "laborHours": 3,   "diameter": 340, "padThickness": 12, "rotorThickness": 28, "brakeType": "Sport" },
+  { "type": "Brake", "name": "Zephra Race Brakes",   "price": 7500, "weight": 24, "laborHours": 4,   "diameter": 380, "padThickness": 14, "rotorThickness": 32, "brakeType": "Race" },
+
+  { "type": "Wheel", "name": "Dravik Steel Wheels 16\"",  "price": 600,  "weight": 56, "laborHours": 1, "material": "Steel",  "diameter": 16 },
+  { "type": "Wheel", "name": "Dravik Alloy Wheels 17\"",  "price": 2800, "weight": 48, "laborHours": 1, "material": "Alloy",  "diameter": 17 },
+  { "type": "Wheel", "name": "Dravik Forged Wheels 18\"", "price": 7200, "weight": 36, "laborHours": 1, "material": "Forged", "diameter": 18 },
+
+  { "type": "Tire", "name": "Quillon Street 205/55R16", "price": 700,  "weight": 32, "laborHours": 1, "width": 205, "aspectRatio": 55, "diameter": 16, "tireType": "Street" },
+  { "type": "Tire", "name": "Quillon Sport 225/45R17",  "price": 1500, "weight": 34, "laborHours": 1, "width": 225, "aspectRatio": 45, "diameter": 17, "tireType": "Sport" },
+  { "type": "Tire", "name": "Quillon Race 255/35R18",   "price": 3200, "weight": 38, "laborHours": 1, "width": 255, "aspectRatio": 35, "diameter": 18, "tireType": "Race" },
+
+  { "type": "WeightReduction", "name": "Marlow Light Trim",    "price": 500,  "weight": 5,  "laborHours": 2,  "level": "Street" },
+  { "type": "WeightReduction", "name": "Marlow Sport Interior", "price": 1800, "weight": 8,  "laborHours": 5,  "level": "Sport" },
+  { "type": "WeightReduction", "name": "Marlow Race Interior",  "price": 4500, "weight": 15, "laborHours": 10, "level": "Race" },
+
+  { "type": "Spoiler", "name": "Solen Spoiler Delete", "price": 200,  "weight": 0, "laborHours": 1, "spoilerType": "None" },
+  { "type": "Spoiler", "name": "Solen Lip Spoiler",    "price": 450,  "weight": 2, "laborHours": 1, "spoilerType": "Lip" },
+  { "type": "Spoiler", "name": "Solen GT Wing",        "price": 2600, "weight": 9, "laborHours": 3, "spoilerType": "GtWing" },
+
+  { "type": "BodyKit", "name": "Dravik Street Kit",    "price": 1800, "weight": 14, "laborHours": 8,  "bodyKitType": "Street" },
+  { "type": "BodyKit", "name": "Dravik Show Kit",      "price": 2400, "weight": 16, "laborHours": 8,  "bodyKitType": "Show" },
+  { "type": "BodyKit", "name": "Dravik Low-Drag Kit",  "price": 3000, "weight": 12, "laborHours": 8,  "bodyKitType": "LowDrag" },
+  { "type": "BodyKit", "name": "Dravik Aero Kit",      "price": 4200, "weight": 20, "laborHours": 10, "bodyKitType": "Aero" },
+  { "type": "BodyKit", "name": "Dravik Wide Body Kit", "price": 7500, "weight": 32, "laborHours": 16, "bodyKitType": "WideBody" },
+
+  { "type": "Paint", "name": "Signal Red Solid",     "price": 1500, "weight": 0, "laborHours": 12, "color": "Signal Red",   "finish": "Solid" },
+  { "type": "Paint", "name": "Harbor Blue Metallic", "price": 2200, "weight": 0, "laborHours": 14, "color": "Harbor Blue",  "finish": "Metallic" },
+  { "type": "Paint", "name": "Frost White Pearl",    "price": 3000, "weight": 0, "laborHours": 16, "color": "Frost White",  "finish": "Pearl" },
+  { "type": "Paint", "name": "Slate Grey Matte",     "price": 3500, "weight": 0, "laborHours": 16, "color": "Slate Grey",   "finish": "Matte" }
+]

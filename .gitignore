@@ -483,3 +483,6 @@ $RECYCLE.BIN/
 TuneShop_Notlar.pdf
 
 /notlar/
+
+# Personal catalog with real brand names and pictures stays on this PC
+/CatalogData/Local/

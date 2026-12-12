@@ -1,0 +1,8 @@
+[
+  { "model": "Kestrel City",   "year": 2020, "type": "Street", "horsepower": 95,  "torque": 140, "weight": 1050, "dragCoefficient": 0.31, "frontalAreaM2": 2.10 },
+  { "model": "Norden Wagon",   "year": 2016, "type": "Street", "horsepower": 150, "torque": 320, "weight": 1480, "dragCoefficient": 0.30, "frontalAreaM2": 2.30 },
+  { "model": "Aster Volta GT", "year": 2018, "type": "Sport",  "horsepower": 200, "torque": 250, "weight": 1250, "dragCoefficient": 0.29, "frontalAreaM2": 2.05 },
+  { "model": "Vireo RS",       "year": 2021, "type": "Sport",  "horsepower": 280, "torque": 380, "weight": 1420, "dragCoefficient": 0.32, "frontalAreaM2": 2.20 },
+  { "model": "Borealis V8",    "year": 2019, "type": "Sport",  "horsepower": 450, "torque": 560, "weight": 1750, "dragCoefficient": 0.34, "frontalAreaM2": 2.30 },
+  { "model": "Tempest R",      "year": 2022, "type": "Race",   "horsepower": 520, "torque": 600, "weight": 1380, "dragCoefficient": 0.33, "frontalAreaM2": 2.00 }
+]
