@@ -48,7 +48,7 @@ internal static class Ui
             "This model cannot be deleted: a customer owns one." => "Bu model silinemez: bir müşterinin bu modelde aracı var.",
             "Customer not found." or "Vehicle not found." or "Part not found." or "Car not found."
                 => "Kayıt bulunamadı. Başka biri silmiş olabilir; listeyi yenileyin.",
-            _ => e.Message
+            _ => Translations.Of(e.Message)
         };
     }
 
