@@ -1,5 +1,7 @@
 using System.Data.Common;
 using DevExpress.XtraEditors;
+using DevExpress.XtraGrid;
+using DevExpress.XtraGrid.Views.Grid;
 
 namespace TuneShop.WinForms;
 
@@ -38,6 +40,35 @@ internal static class Ui
         if (e is DbException || e.InnerException is DbException)
             return "Veritabanına bağlanılamadı. PostgreSQL çalışıyor mu ve bağlantı bilgisi kayıtlı mı?\n\n" + e.Message;
 
-        return e.Message;
+        // The repositories report in English; these are the refusals a person can run into.
+        return e.Message switch
+        {
+            "Another customer already has this phone number." => "Bu telefon numarası başka bir müşteride kayıtlı.",
+            "A car with this plate is already registered." => "Bu plaka başka bir araçta kayıtlı.",
+            "This model cannot be deleted: a customer owns one." => "Bu model silinemez: bir müşterinin bu modelde aracı var.",
+            "Customer not found." or "Vehicle not found." or "Part not found." or "Car not found."
+                => "Kayıt bulunamadı. Başka biri silmiş olabilir; listeyi yenileyin.",
+            _ => e.Message
+        };
     }
+
+    // A grid set up the same way on every screen: read-only rows, no group panel, striped.
+    public static (GridControl Grid, GridView View) CreateGrid()
+    {
+        var grid = new GridControl { Dock = DockStyle.Fill };
+        var view = new GridView();
+        grid.MainView = view;
+        grid.ViewCollection.Add(view);
+
+        view.OptionsBehavior.Editable = false;
+        view.OptionsView.ColumnAutoWidth = false;
+        view.OptionsView.ShowGroupPanel = false;
+        view.OptionsView.EnableAppearanceEvenRow = true;
+        view.OptionsSelection.EnableAppearanceFocusedCell = false;
+        view.RowHeight = 30;
+        return (grid, view);
+    }
+
+    public static SimpleButton Button(string text, int x, int width) =>
+        new SimpleButton { Text = text, Size = new Size(width, 34), Location = new Point(x, 11) };
 }
