@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using DevExpress.XtraEditors;
+using DevExpress.XtraTab;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using TuneShop.Core.Dyno;
@@ -31,6 +32,7 @@ public class TuningView : XtraUserControl
 
     private Build? _build;
     private BuildSummary? _stock;
+    private DynoCurve? _stockCurve;
     private List<Part> _catalog = new List<Part>();
 
     private readonly ComboBoxEdit _customer = new ComboBoxEdit();
@@ -48,6 +50,7 @@ public class TuningView : XtraUserControl
     private readonly LabelControl _index = new LabelControl();
     private readonly Dictionary<string, LabelControl> _cost = new Dictionary<string, LabelControl>();
     private readonly MemoEdit _problems = new MemoEdit();
+    private readonly DynoView _dyno = new DynoView();
 
     private bool _loading;
 
@@ -149,14 +152,14 @@ public class TuningView : XtraUserControl
     // Right: how the car performs, what it costs, and what is wrong with the combination.
     private void BuildRight(Control panel)
     {
-        var problems = new GroupControl { Text = "Uyarılar", Dock = DockStyle.Fill };
+        var problems = new GroupControl { Text = "Uyarılar", Dock = DockStyle.Bottom, Height = 74 };
         _problems.Dock = DockStyle.Fill;
         _problems.Properties.ReadOnly = true;
         _problems.Properties.ScrollBars = ScrollBars.Vertical;
         _problems.Properties.Appearance.ForeColor = Color.FromArgb(255, 120, 120);
         problems.Controls.Add(_problems);
 
-        var cost = new GroupControl { Text = "Maliyet", Dock = DockStyle.Top, Height = 150 };
+        var cost = new GroupControl { Text = "Maliyet", Dock = DockStyle.Bottom, Height = 152 };
         var costTable = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 4, Padding = new Padding(12, 6, 12, 0) };
         costTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 55));
         costTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 45));
@@ -179,7 +182,7 @@ public class TuningView : XtraUserControl
         }
         cost.Controls.Add(costTable);
 
-        var performance = new GroupControl { Text = "Performans (fabrika ile karşılaştırma)", Dock = DockStyle.Top, Height = 410 };
+        var performance = new GroupControl { Text = "Performans (fabrika ile karşılaştırma)", Dock = DockStyle.Fill };
         var rating = new PanelControl { Dock = DockStyle.Top, Height = 74, BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
         _class.Location = new Point(14, 4);
         _class.AutoSizeMode = LabelAutoSizeMode.None;
@@ -204,10 +207,18 @@ public class TuningView : XtraUserControl
         performance.Controls.Add(_statGrid);
         performance.Controls.Add(rating);
 
-        // The control added last is laid out first, so the top groups go in last, upper one last of all.
+        // Two tabs share the space above the cost: the comparison table, and the dyno with dials and curves.
+        var tabs = new XtraTabControl { Dock = DockStyle.Fill };
+        var summaryPage = tabs.TabPages.Add("Özet");
+        var dynoPage = tabs.TabPages.Add("Dyno");
+        summaryPage.Controls.Add(performance);
+        _dyno.Dock = DockStyle.Fill;
+        dynoPage.Controls.Add(_dyno);
+
+        // The control added last is laid out first, so the cost ends up lowest, the warnings above it.
+        panel.Controls.Add(tabs);
         panel.Controls.Add(problems);
         panel.Controls.Add(cost);
-        panel.Controls.Add(performance);
     }
 
     // ---------------------------------------------------------------- choosing the car
@@ -265,6 +276,7 @@ public class TuningView : XtraUserControl
 
         _build = null;
         _stock = null;
+        _stockCurve = null;
         if (_car.SelectedIndex >= 0)
         {
             Ui.Run(() =>
@@ -274,6 +286,7 @@ public class TuningView : XtraUserControl
                     return;
                 _build = new Build(vehicle);
                 _stock = BuildSummary.From(new Build(vehicle));
+                _stockCurve = CurveOf(new Build(vehicle));
             });
         }
         Redraw(true);
@@ -342,6 +355,7 @@ public class TuningView : XtraUserControl
         ShowSlots(keep);
         ShowCandidates();
         ShowStats();
+        ShowDyno();
         ShowCost();
         ShowProblems();
     }
@@ -437,6 +451,21 @@ public class TuningView : XtraUserControl
         Style(_statView, nameof(StatRow.Stock), "Fabrika", 90);
         Style(_statView, nameof(StatRow.Now), "Şimdi", 90);
         Style(_statView, nameof(StatRow.Change), "Fark", 90);
+    }
+
+    private void ShowDyno() => _dyno.Show(_stockCurve, _build == null ? null : CurveOf(_build));
+
+    // A build that makes no power cannot be put on the dyno; that is shown as an empty panel.
+    private static DynoCurve? CurveOf(Build build)
+    {
+        try
+        {
+            return DynoCalculator.Calculate(build);
+        }
+        catch (InvalidOperationException)
+        {
+            return null;
+        }
     }
 
     private void ShowCost()
