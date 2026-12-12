@@ -153,10 +153,15 @@ namespace TuneShop.Data.Migrations
                         .HasPrecision(12, 2)
                         .HasColumnType("numeric(12,2)");
 
+                    b.Property<int?>("StockForVehicleId")
+                        .HasColumnType("integer");
+
                     b.Property<double>("Weight")
                         .HasColumnType("double precision");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("StockForVehicleId");
 
                     b.ToTable("Parts");
 
@@ -408,6 +413,14 @@ namespace TuneShop.Data.Migrations
                     b.Navigation("Customer");
 
                     b.Navigation("Vehicle");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Parts.Part", b =>
+                {
+                    b.HasOne("TuneShop.Core.Models.Vehicle", null)
+                        .WithMany()
+                        .HasForeignKey("StockForVehicleId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 #pragma warning restore 612, 618
         }

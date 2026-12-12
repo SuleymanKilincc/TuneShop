@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using TuneShop.Core.Models;
 using TuneShop.Core.Parts;
 
 namespace TuneShop.Data
@@ -7,10 +8,19 @@ namespace TuneShop.Data
     // and the columns that class does not use stay empty.
     internal static class PartMapping
     {
+        // A factory part belongs to one car; the other parts (the ones for sale) leave this empty.
+        // It lives only in the database, so the Part class itself knows nothing about it.
+        public const string StockOwner = "StockForVehicleId";
+
         public static void MapParts(this ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Vehicle>().Ignore(v => v.StockParts);
+
             modelBuilder.Entity<Part>(part =>
             {
+                part.Property<int?>(StockOwner);
+                part.HasOne<Vehicle>().WithMany().HasForeignKey(StockOwner).OnDelete(DeleteBehavior.Cascade);
+
                 part.Property(p => p.Name).HasMaxLength(100);
                 part.Property(p => p.Price).HasPrecision(12, 2);
                 part.Property(p => p.LaborHours).HasPrecision(5, 2);

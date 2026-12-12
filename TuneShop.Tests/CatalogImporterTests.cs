@@ -1,4 +1,5 @@
 using TuneShop.Core.Catalog;
+using TuneShop.Core.Dyno;
 using TuneShop.Core.Enums;
 using TuneShop.Core.Models;
 using TuneShop.Core.Parts;
@@ -42,7 +43,76 @@ namespace TuneShop.Tests
 
             Assert.Equal(6, result.VehiclesAdded);
             Assert.Equal(44, result.PartsAdded);
+            Assert.Equal(72, result.StockPartsAdded);
             Assert.Equal(0, result.Skipped);
+        }
+
+        [Fact]
+        public void FactoryParts_AreNotCountedAsPartsForSale()
+        {
+            Importer().ImportFolder(SampleFolder());
+
+            Assert.Equal(44, _parts.All.Count);
+            Assert.All(_vehicles.All, v => Assert.NotEmpty(v.StockParts));
+        }
+
+        [Fact]
+        public void FactoryParts_MatchTheCarTheyCameWith()
+        {
+            Importer().ImportFolder(SampleFolder());
+
+            foreach (Vehicle car in _vehicles.All)
+            {
+                Engine engine = Assert.IsType<Engine>(car.GetStockPart(PartCategory.Engine));
+                Assert.Equal(car.Horsepower, engine.Horsepower);
+                Assert.Equal(car.Torque, engine.Torque);
+
+                Tire tire = Assert.IsType<Tire>(car.GetStockPart(PartCategory.Tire));
+                Wheel wheel = Assert.IsType<Wheel>(car.GetStockPart(PartCategory.Wheel));
+                Assert.Equal(wheel.Diameter, tire.Diameter);
+
+                // A factory car has no fitting problems.
+                Assert.Empty(new Build(car).GetProblems());
+            }
+        }
+
+        [Fact]
+        public void RaceCarWithRaceTires_AcceleratesHarderThanRoadCar()
+        {
+            Importer().ImportFolder(SampleFolder());
+            Vehicle road = _vehicles.All.Single(v => v.Model == "Borealis V8");
+            Vehicle race = _vehicles.All.Single(v => v.Model == "Tempest R");
+
+            double roadTime = PerformanceCalculator.CalculateZeroToHundredSeconds(new Build(road))!.Value;
+            double raceTime = PerformanceCalculator.CalculateZeroToHundredSeconds(new Build(race))!.Value;
+
+            Assert.True(raceTime < roadTime, $"race {raceTime:0.0} s, road {roadTime:0.0} s");
+        }
+
+        [Fact]
+        public void UnknownFactoryPartType_IsRejectedWithItsPosition()
+        {
+            Write("vehicles.json", """
+                [ { "model": "A", "year": 2020, "type": "Street", "horsepower": 100, "torque": 100, "weight": 1000,
+                    "stockParts": [ { "type": "Jetpack" } ] } ]
+                """);
+
+            var error = Assert.Throws<InvalidDataException>(() => Importer().ImportFolder(_folder));
+
+            Assert.Contains("entry 1", error.Message);
+            Assert.Contains("stock part 1", error.Message);
+        }
+
+        [Fact]
+        public void TwoFactoryPartsOfTheSameKind_AreRejected()
+        {
+            Write("vehicles.json", """
+                [ { "model": "A", "year": 2020, "type": "Street", "horsepower": 100, "torque": 100, "weight": 1000,
+                    "stockParts": [ { "type": "Spoiler", "name": "S1", "price": 0, "weight": 1, "spoilerType": "Lip" },
+                                    { "type": "Spoiler", "name": "S2", "price": 0, "weight": 1, "spoilerType": "GtWing" } ] } ]
+                """);
+
+            Assert.Throws<InvalidDataException>(() => Importer().ImportFolder(_folder));
         }
 
         [Fact]

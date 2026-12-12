@@ -68,6 +68,9 @@ namespace TuneShop.Core.Models
                 throw new InvalidOperationException($"Vehicle already has a stock part of type {part.Category}.");
         }
 
+        // Everything the car left the factory with.
+        public IReadOnlyCollection<Part> StockParts => _stockParts.Values;
+
         public Part? GetStockPart(PartCategory category)
         {
             return _stockParts.GetValueOrDefault(category);

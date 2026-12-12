@@ -1,8 +1,110 @@
 [
-  { "model": "Kestrel City",   "year": 2020, "type": "Street", "horsepower": 95,  "torque": 140, "weight": 1050, "dragCoefficient": 0.31, "frontalAreaM2": 2.10 },
-  { "model": "Norden Wagon",   "year": 2016, "type": "Street", "horsepower": 150, "torque": 320, "weight": 1480, "dragCoefficient": 0.30, "frontalAreaM2": 2.30 },
-  { "model": "Aster Volta GT", "year": 2018, "type": "Sport",  "horsepower": 200, "torque": 250, "weight": 1250, "dragCoefficient": 0.29, "frontalAreaM2": 2.05 },
-  { "model": "Vireo RS",       "year": 2021, "type": "Sport",  "horsepower": 280, "torque": 380, "weight": 1420, "dragCoefficient": 0.32, "frontalAreaM2": 2.20 },
-  { "model": "Borealis V8",    "year": 2019, "type": "Sport",  "horsepower": 450, "torque": 560, "weight": 1750, "dragCoefficient": 0.34, "frontalAreaM2": 2.30 },
-  { "model": "Tempest R",      "year": 2022, "type": "Race",   "horsepower": 520, "torque": 600, "weight": 1380, "dragCoefficient": 0.33, "frontalAreaM2": 2.00 }
+  {
+    "model": "Kestrel City", "year": 2020, "type": "Street", "horsepower": 95, "torque": 140, "weight": 1050,
+    "dragCoefficient": 0.31, "frontalAreaM2": 2.10,
+    "stockParts": [
+      { "type": "Engine", "name": "Kestrel 1.2 Inline-3", "price": 0, "weight": 95, "cylinders": 3, "displacementCc": 1199, "horsepower": 95, "torque": 140, "maxRpm": 6200, "fuelType": "Petrol" },
+      { "type": "Tire", "name": "Factory Tires 175/65R15", "price": 0, "weight": 26, "width": 175, "aspectRatio": 65, "diameter": 15, "tireType": "Street" },
+      { "type": "Wheel", "name": "Factory Steel Wheels 15\"", "price": 0, "weight": 48, "material": "Steel", "diameter": 15 },
+      { "type": "Brake", "name": "Factory Brakes", "price": 0, "weight": 12, "diameter": 260, "padThickness": 9, "rotorThickness": 20, "brakeType": "Street" },
+      { "type": "Intake", "name": "Factory Airbox", "price": 0, "weight": 2, "intakeType": "Stock" },
+      { "type": "Exhaust", "name": "Factory Exhaust", "price": 0, "weight": 18, "exhaustType": "Stock" },
+      { "type": "Transmission", "name": "Factory 5-Speed Manual", "price": 0, "weight": 38, "transmissionType": "Manual", "gearCount": 5 },
+      { "type": "Suspension", "name": "Factory Suspension", "price": 0, "weight": 30, "suspensionType": "Stock", "dropMm": 0 },
+      { "type": "Spoiler", "name": "No Spoiler", "price": 0, "weight": 0, "spoilerType": "None" },
+      { "type": "BodyKit", "name": "Factory Bumpers", "price": 0, "weight": 25, "bodyKitType": "Stock" },
+      { "type": "Paint", "name": "Factory Paint", "price": 0, "weight": 0, "color": "Frost White", "finish": "Solid" }
+    ]
+  },
+  {
+    "model": "Norden Wagon", "year": 2016, "type": "Street", "horsepower": 150, "torque": 320, "weight": 1480,
+    "dragCoefficient": 0.30, "frontalAreaM2": 2.30,
+    "stockParts": [
+      { "type": "Engine", "name": "Norden 2.0 Turbo Diesel", "price": 0, "weight": 160, "cylinders": 4, "displacementCc": 1968, "horsepower": 150, "torque": 320, "maxRpm": 5000, "fuelType": "Diesel" },
+      { "type": "Turbo", "name": "Factory Turbo", "price": 0, "weight": 12, "boostBar": 0.9 },
+      { "type": "Intercooler", "name": "Factory Intercooler", "price": 0, "weight": 6, "temperatureDropC": 25 },
+      { "type": "Tire", "name": "Factory Tires 205/60R16", "price": 0, "weight": 30, "width": 205, "aspectRatio": 60, "diameter": 16, "tireType": "Street" },
+      { "type": "Wheel", "name": "Factory Alloy Wheels 16\"", "price": 0, "weight": 50, "material": "Alloy", "diameter": 16 },
+      { "type": "Brake", "name": "Factory Brakes", "price": 0, "weight": 16, "diameter": 300, "padThickness": 10, "rotorThickness": 22, "brakeType": "Street" },
+      { "type": "Intake", "name": "Factory Airbox", "price": 0, "weight": 3, "intakeType": "Stock" },
+      { "type": "Exhaust", "name": "Factory Exhaust", "price": 0, "weight": 24, "exhaustType": "Stock" },
+      { "type": "Transmission", "name": "Factory 6-Speed Manual", "price": 0, "weight": 45, "transmissionType": "Manual", "gearCount": 6 },
+      { "type": "Suspension", "name": "Factory Suspension", "price": 0, "weight": 36, "suspensionType": "Stock", "dropMm": 0 },
+      { "type": "Spoiler", "name": "No Spoiler", "price": 0, "weight": 0, "spoilerType": "None" },
+      { "type": "BodyKit", "name": "Factory Bumpers", "price": 0, "weight": 28, "bodyKitType": "Stock" },
+      { "type": "Paint", "name": "Factory Paint", "price": 0, "weight": 0, "color": "Slate Grey", "finish": "Metallic" }
+    ]
+  },
+  {
+    "model": "Aster Volta GT", "year": 2018, "type": "Sport", "horsepower": 200, "torque": 250, "weight": 1250,
+    "dragCoefficient": 0.29, "frontalAreaM2": 2.05,
+    "stockParts": [
+      { "type": "Engine", "name": "Aster 2.0 Inline-4", "price": 0, "weight": 145, "cylinders": 4, "displacementCc": 1998, "horsepower": 200, "torque": 250, "maxRpm": 7000, "fuelType": "Petrol" },
+      { "type": "Tire", "name": "Factory Tires 215/45R17", "price": 0, "weight": 32, "width": 215, "aspectRatio": 45, "diameter": 17, "tireType": "Sport" },
+      { "type": "Wheel", "name": "Factory Alloy Wheels 17\"", "price": 0, "weight": 46, "material": "Alloy", "diameter": 17 },
+      { "type": "Brake", "name": "Factory Brakes", "price": 0, "weight": 18, "diameter": 330, "padThickness": 11, "rotorThickness": 26, "brakeType": "Sport" },
+      { "type": "Intake", "name": "Factory Airbox", "price": 0, "weight": 3, "intakeType": "Stock" },
+      { "type": "Exhaust", "name": "Factory Exhaust", "price": 0, "weight": 20, "exhaustType": "Stock" },
+      { "type": "Transmission", "name": "Factory 6-Speed Manual", "price": 0, "weight": 45, "transmissionType": "Manual", "gearCount": 6 },
+      { "type": "Suspension", "name": "Factory Sport Suspension", "price": 0, "weight": 34, "suspensionType": "Stock", "dropMm": 0 },
+      { "type": "Spoiler", "name": "Factory Lip Spoiler", "price": 0, "weight": 2, "spoilerType": "Lip" },
+      { "type": "BodyKit", "name": "Factory Bumpers", "price": 0, "weight": 24, "bodyKitType": "Stock" },
+      { "type": "Paint", "name": "Factory Paint", "price": 0, "weight": 0, "color": "Signal Red", "finish": "Solid" }
+    ]
+  },
+  {
+    "model": "Vireo RS", "year": 2021, "type": "Sport", "horsepower": 280, "torque": 380, "weight": 1420,
+    "dragCoefficient": 0.32, "frontalAreaM2": 2.20,
+    "stockParts": [
+      { "type": "Engine", "name": "Vireo 2.0 Turbo", "price": 0, "weight": 150, "cylinders": 4, "displacementCc": 1998, "horsepower": 280, "torque": 380, "maxRpm": 6800, "fuelType": "Petrol" },
+      { "type": "Turbo", "name": "Factory Turbo", "price": 0, "weight": 14, "boostBar": 0.9 },
+      { "type": "Intercooler", "name": "Factory Intercooler", "price": 0, "weight": 7, "temperatureDropC": 30 },
+      { "type": "Tire", "name": "Factory Tires 235/40R18", "price": 0, "weight": 36, "width": 235, "aspectRatio": 40, "diameter": 18, "tireType": "Sport" },
+      { "type": "Wheel", "name": "Factory Alloy Wheels 18\"", "price": 0, "weight": 44, "material": "Alloy", "diameter": 18 },
+      { "type": "Brake", "name": "Factory Brakes", "price": 0, "weight": 20, "diameter": 350, "padThickness": 12, "rotorThickness": 28, "brakeType": "Sport" },
+      { "type": "Intake", "name": "Factory Airbox", "price": 0, "weight": 3, "intakeType": "Stock" },
+      { "type": "Exhaust", "name": "Factory Exhaust", "price": 0, "weight": 22, "exhaustType": "Stock" },
+      { "type": "Transmission", "name": "Factory 7-Speed Dual Clutch", "price": 0, "weight": 72, "transmissionType": "DualClutch", "gearCount": 7 },
+      { "type": "Suspension", "name": "Factory Sport Suspension", "price": 0, "weight": 36, "suspensionType": "Stock", "dropMm": 0 },
+      { "type": "Spoiler", "name": "Factory Lip Spoiler", "price": 0, "weight": 2, "spoilerType": "Lip" },
+      { "type": "BodyKit", "name": "Factory Bumpers", "price": 0, "weight": 26, "bodyKitType": "Stock" },
+      { "type": "Paint", "name": "Factory Paint", "price": 0, "weight": 0, "color": "Harbor Blue", "finish": "Metallic" }
+    ]
+  },
+  {
+    "model": "Borealis V8", "year": 2019, "type": "Sport", "horsepower": 450, "torque": 560, "weight": 1750,
+    "dragCoefficient": 0.34, "frontalAreaM2": 2.30,
+    "stockParts": [
+      { "type": "Engine", "name": "Borealis 5.0 V8", "price": 0, "weight": 215, "cylinders": 8, "displacementCc": 4999, "horsepower": 450, "torque": 560, "maxRpm": 6800, "fuelType": "Petrol" },
+      { "type": "Tire", "name": "Factory Tires 255/40R18", "price": 0, "weight": 38, "width": 255, "aspectRatio": 40, "diameter": 18, "tireType": "Sport" },
+      { "type": "Wheel", "name": "Factory Alloy Wheels 18\"", "price": 0, "weight": 48, "material": "Alloy", "diameter": 18 },
+      { "type": "Brake", "name": "Factory Brakes", "price": 0, "weight": 24, "diameter": 360, "padThickness": 12, "rotorThickness": 30, "brakeType": "Sport" },
+      { "type": "Intake", "name": "Factory Airbox", "price": 0, "weight": 4, "intakeType": "Stock" },
+      { "type": "Exhaust", "name": "Factory Exhaust", "price": 0, "weight": 30, "exhaustType": "Stock" },
+      { "type": "Transmission", "name": "Factory 8-Speed Automatic", "price": 0, "weight": 78, "transmissionType": "Automatic", "gearCount": 8 },
+      { "type": "Suspension", "name": "Factory Suspension", "price": 0, "weight": 44, "suspensionType": "Stock", "dropMm": 0 },
+      { "type": "Spoiler", "name": "Factory Lip Spoiler", "price": 0, "weight": 3, "spoilerType": "Lip" },
+      { "type": "BodyKit", "name": "Factory Bumpers", "price": 0, "weight": 30, "bodyKitType": "Stock" },
+      { "type": "Paint", "name": "Factory Paint", "price": 0, "weight": 0, "color": "Slate Grey", "finish": "Matte" }
+    ]
+  },
+  {
+    "model": "Tempest R", "year": 2022, "type": "Race", "horsepower": 520, "torque": 600, "weight": 1380,
+    "dragCoefficient": 0.33, "frontalAreaM2": 2.00,
+    "stockParts": [
+      { "type": "Engine", "name": "Tempest 3.0 Twin-Turbo Inline-6", "price": 0, "weight": 180, "cylinders": 6, "displacementCc": 2998, "horsepower": 520, "torque": 600, "maxRpm": 7500, "fuelType": "Petrol" },
+      { "type": "Turbo", "name": "Factory Turbo", "price": 0, "weight": 18, "boostBar": 1.2 },
+      { "type": "Intercooler", "name": "Factory Intercooler", "price": 0, "weight": 9, "temperatureDropC": 45 },
+      { "type": "Tire", "name": "Factory Tires 265/35R19", "price": 0, "weight": 40, "width": 265, "aspectRatio": 35, "diameter": 19, "tireType": "Race" },
+      { "type": "Wheel", "name": "Factory Forged Wheels 19\"", "price": 0, "weight": 34, "material": "Forged", "diameter": 19 },
+      { "type": "Brake", "name": "Factory Brakes", "price": 0, "weight": 24, "diameter": 390, "padThickness": 14, "rotorThickness": 32, "brakeType": "Race" },
+      { "type": "Intake", "name": "Factory Airbox", "price": 0, "weight": 3, "intakeType": "Stock" },
+      { "type": "Exhaust", "name": "Factory Exhaust", "price": 0, "weight": 20, "exhaustType": "Stock" },
+      { "type": "Transmission", "name": "Factory 7-Speed Dual Clutch", "price": 0, "weight": 75, "transmissionType": "DualClutch", "gearCount": 7 },
+      { "type": "Suspension", "name": "Factory Coilovers", "price": 0, "weight": 28, "suspensionType": "Coilover", "dropMm": 30 },
+      { "type": "Spoiler", "name": "Factory GT Wing", "price": 0, "weight": 9, "spoilerType": "GtWing" },
+      { "type": "BodyKit", "name": "Factory Aero Kit", "price": 0, "weight": 22, "bodyKitType": "Aero" },
+      { "type": "Paint", "name": "Factory Paint", "price": 0, "weight": 0, "color": "Signal Red", "finish": "Pearl" }
+    ]
+  }
 ]

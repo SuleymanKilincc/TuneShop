@@ -6,7 +6,8 @@ using TuneShop.Core.Repositories;
 
 namespace TuneShop.Core.Catalog
 {
-    public record ImportResult(int VehiclesAdded, int PartsAdded, int Skipped);
+    // StockPartsAdded counts the factory parts that came with the added cars.
+    public record ImportResult(int VehiclesAdded, int PartsAdded, int StockPartsAdded, int Skipped);
 
     // Fills the catalog from vehicles.json and parts.json in a folder. The cars and parts are data,
     // not code, so a different folder gives a different catalog.
@@ -45,7 +46,7 @@ namespace TuneShop.Core.Catalog
 
             HashSet<string> knownVehicles = _vehicles.GetAll().Select(VehicleKey).ToHashSet();
             HashSet<string> knownParts = _parts.GetAll().Select(PartKey).ToHashSet();
-            int vehiclesAdded = 0, partsAdded = 0, skipped = 0;
+            int vehiclesAdded = 0, partsAdded = 0, stockPartsAdded = 0, skipped = 0;
 
             foreach (Vehicle vehicle in vehicles)
             {
@@ -56,6 +57,7 @@ namespace TuneShop.Core.Catalog
                 }
                 _vehicles.Add(vehicle);
                 vehiclesAdded++;
+                stockPartsAdded += vehicle.StockParts.Count;
             }
 
             foreach (Part part in parts)
@@ -69,20 +71,36 @@ namespace TuneShop.Core.Catalog
                 partsAdded++;
             }
 
-            return new ImportResult(vehiclesAdded, partsAdded, skipped);
+            return new ImportResult(vehiclesAdded, partsAdded, stockPartsAdded, skipped);
         }
 
         private static string VehicleKey(Vehicle v) => $"{v.Model.Trim().ToLowerInvariant()}|{v.Year}";
 
         private static string PartKey(Part p) => $"{p.GetType().Name}|{p.Name.Trim().ToLowerInvariant()}";
 
+        // A car may list its factory parts under "stockParts", written like any other part.
         private static List<Vehicle> ReadVehicles(string path)
         {
             var result = new List<Vehicle>();
             foreach ((JsonElement entry, int number) in ReadEntries(path))
             {
                 Vehicle? vehicle = Wrap(path, number, () => entry.Deserialize<Vehicle>(Options));
-                result.Add(vehicle ?? throw Problem(path, number, "the entry is empty."));
+                if (vehicle == null)
+                    throw Problem(path, number, "the entry is empty.");
+
+                if (entry.TryGetProperty("stockParts", out JsonElement stockParts))
+                {
+                    if (stockParts.ValueKind != JsonValueKind.Array)
+                        throw Problem(path, number, "\"stockParts\" must be a list.");
+
+                    int partNumber = 1;
+                    foreach (JsonElement stockEntry in stockParts.EnumerateArray())
+                    {
+                        Part stock = ReadPart(stockEntry, path, number, $"stock part {partNumber++}");
+                        Wrap<object?>(path, number, () => { vehicle.AddStockPart(stock); return null; });
+                    }
+                }
+                result.Add(vehicle);
             }
             return result;
         }
@@ -91,18 +109,21 @@ namespace TuneShop.Core.Catalog
         {
             var result = new List<Part>();
             foreach ((JsonElement entry, int number) in ReadEntries(path))
-            {
-                if (entry.ValueKind != JsonValueKind.Object || !entry.TryGetProperty("type", out JsonElement typeName))
-                    throw Problem(path, number, "every part needs a \"type\".");
-
-                string name = typeName.GetString() ?? "";
-                if (!PartTypes.TryGetValue(name, out Type? partType))
-                    throw Problem(path, number, $"unknown part type \"{name}\".");
-
-                Part? part = Wrap(path, number, () => (Part?)entry.Deserialize(partType, Options));
-                result.Add(part ?? throw Problem(path, number, "the entry is empty."));
-            }
+                result.Add(ReadPart(entry, path, number, "part"));
             return result;
+        }
+
+        private static Part ReadPart(JsonElement entry, string path, int number, string what)
+        {
+            if (entry.ValueKind != JsonValueKind.Object || !entry.TryGetProperty("type", out JsonElement typeName))
+                throw Problem(path, number, $"{what}: every part needs a \"type\".");
+
+            string name = typeName.GetString() ?? "";
+            if (!PartTypes.TryGetValue(name, out Type? partType))
+                throw Problem(path, number, $"{what}: unknown part type \"{name}\".");
+
+            Part? part = Wrap(path, number, () => (Part?)entry.Deserialize(partType, Options));
+            return part ?? throw Problem(path, number, $"{what}: the entry is empty.");
         }
 
         // A missing file is fine: a folder may hold only cars or only parts.
