@@ -37,7 +37,7 @@ public class AdvisorView : XtraUserControl
     private readonly LabelControl _offerText = new LabelControl();
     private readonly SimpleButton _applyButton = new SimpleButton();
 
-    private ClaudeAdvisor? _advisor;
+    private ToolAdvisor? _advisor;
     private decimal _advisorRate;
     private AdvisorProposal? _proposal;
     private bool _busy;
@@ -161,13 +161,13 @@ public class AdvisorView : XtraUserControl
             return;
         }
 
-        string? key = null;
-        if (!Ui.Run(() => key = AdvisorSettings.FindApiKey()))
+        AdvisorConfig? config = null;
+        if (!Ui.Run(() => config = AdvisorSettings.Find()))
             return;
-        if (key == null)
+        if (config == null)
         {
             Say("Sistem", "Yapay zekâ anahtarı ayarlanmamış. Anahtarı bir kez, repodan ayrı bir yere kaydedin:\n" +
-                          "dotnet user-secrets set \"Anthropic:ApiKey\" \"<anahtarınız>\" --project TuneShop.Data");
+                          "dotnet user-secrets set \"Gemini:ApiKey\" \"<anahtarınız>\" --project TuneShop.Data");
             return;
         }
 
@@ -175,7 +175,7 @@ public class AdvisorView : XtraUserControl
         if (_advisor == null || _advisorRate != _hourlyRate())
         {
             _advisorRate = _hourlyRate();
-            _advisor = new ClaudeAdvisor(Http, key, AdvisorSettings.FindModel() ?? ClaudeAdvisor.DefaultModel, build, _catalog(), _advisorRate);
+            _advisor = Create(config, build, _catalog(), _advisorRate);
         }
 
         Say("Siz", question);
@@ -196,6 +196,12 @@ public class AdvisorView : XtraUserControl
             SetBusy(false);
         }
     }
+
+    // The advisor for the service the key belongs to.
+    private static ToolAdvisor Create(AdvisorConfig config, Build build, IReadOnlyList<Part> catalog, decimal rate) =>
+        config.Provider == AdvisorConfig.Gemini
+            ? new GeminiAdvisor(Http, config.ApiKey, config.Model ?? GeminiAdvisor.DefaultModel, build, catalog, rate)
+            : new ClaudeAdvisor(Http, config.ApiKey, config.Model ?? ClaudeAdvisor.DefaultModel, build, catalog, rate);
 
     private void SetBusy(bool busy)
     {

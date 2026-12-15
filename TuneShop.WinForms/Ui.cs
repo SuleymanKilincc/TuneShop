@@ -51,6 +51,7 @@ internal static class Ui
             "The AI service rejected the API key." => "Yapay zekâ servisi anahtarı kabul etmedi. Anahtarı kontrol edin.",
             "The AI service is busy or the usage limit is reached. Try again in a minute." => "Yapay zekâ servisi meşgul veya kullanım sınırına ulaşıldı. Bir dakika sonra tekrar deneyin.",
             "The AI service has a problem right now. Try again later." => "Yapay zekâ servisinde şu an bir sorun var. Daha sonra tekrar deneyin.",
+            "The AI service did not answer in time. Try again." => "Yapay zekâ servisi zamanında cevap vermedi. Tekrar deneyin.",
             "The AI service cannot be reached. Check the internet connection." => "Yapay zekâ servisine ulaşılamadı. İnternet bağlantısını kontrol edin.",
             "The AI service sent an answer that could not be read." => "Yapay zekâ servisinin cevabı okunamadı.",
             "The advisor could not finish in a reasonable number of steps. Ask again more simply." => "Danışman makul sürede sonuca varamadı. İsteği daha sade yazıp tekrar deneyin.",
