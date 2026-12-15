@@ -13,7 +13,7 @@ namespace TuneShop.Tests
         private const string Key = "sk-test-secret-key";
 
         // A shop with a 1.4 bar turbo (which needs cooling), an intercooler and a software map.
-        private static List<Part> Catalog()
+        internal static List<Part> Catalog()
         {
             Turbo turbo = TestData.Turbo(boostBar: 1.4);
             turbo.Id = 1;
@@ -25,7 +25,7 @@ namespace TuneShop.Tests
         }
 
         // Answers with prepared responses, one per call, and remembers what it was sent.
-        private sealed class FakeService : HttpMessageHandler
+        internal sealed class FakeService : HttpMessageHandler
         {
             private readonly Queue<(HttpStatusCode Status, string Body)> _answers = new();
             public List<JsonObject> Requests { get; } = new();
@@ -150,7 +150,7 @@ namespace TuneShop.Tests
         public async Task Ask_StopsWhenTheModelNeverFinishes()
         {
             var service = new FakeService();
-            for (int i = 0; i < 8; i++)
+            for (int i = 0; i < 12; i++)
                 service.Say(ToolUse("t" + i, "list_parts", new JsonObject()));
 
             await Assert.ThrowsAsync<AdvisorException>(() => Advisor(service).AskAsync("Sonsuz döngü."));
