@@ -67,6 +67,7 @@ public class TuningView : XtraUserControl
     private readonly CarView _garage = new CarView();
     private readonly XtraTabControl _tabs = new XtraTabControl { Dock = DockStyle.Fill };
     private readonly LabelControl _garageTitle = new LabelControl();
+    private readonly AdvisorView _advisor;
 
     // Numbers that run to their new value instead of jumping.
     private readonly Dictionary<string, NumberTween> _costTween = new Dictionary<string, NumberTween>();
@@ -87,6 +88,7 @@ public class TuningView : XtraUserControl
         _models = models;
         _parts = parts;
         _orders = orders;
+        _advisor = new AdvisorView(() => _build, () => _catalog, () => _rate.Value, ApplyAdvisedBuild);
 
         BuildBody();
         BuildSelectors();
@@ -262,6 +264,9 @@ public class TuningView : XtraUserControl
         XtraTabPage garagePage = _tabs.TabPages.Add("Garaj");
         XtraTabPage summaryPage = _tabs.TabPages.Add("Özet");
         XtraTabPage dynoPage = _tabs.TabPages.Add("Dyno");
+        XtraTabPage advisorPage = _tabs.TabPages.Add("Danışman");
+        _advisor.Dock = DockStyle.Fill;
+        advisorPage.Controls.Add(_advisor);
         garagePage.Controls.Add(BuildGarage());
         summaryPage.Controls.Add(BuildStats());
         summaryPage.Controls.Add(BuildRating());
@@ -453,6 +458,7 @@ public class TuningView : XtraUserControl
         _build = null;
         _stock = null;
         _stockCurve = null;
+        _advisor.Reset();
         if (_car.SelectedIndex >= 0)
         {
             Ui.Run(() =>
@@ -466,6 +472,13 @@ public class TuningView : XtraUserControl
             });
         }
         Redraw(true);
+    }
+
+    // The build the advisor suggested replaces the current one.
+    private void ApplyAdvisedBuild(Build advised)
+    {
+        _build = advised;
+        Redraw(false);
     }
 
     private void ResetBuild()
