@@ -97,6 +97,10 @@ namespace TuneShop.Core.Advisor
                     break;
                 }
 
+                // Running out of rounds: tell the model to settle with the best valid build it has found.
+                if (round == MaxRounds - 3)
+                    AddUserText("(Sistem notu: Yeterince denedin. Şimdi propose_build ile bütçeye uyan en iyi geçerli kombinasyonu öner.)");
+
                 if (round == MaxRounds - 1)
                     throw new AdvisorException("The advisor could not finish in a reasonable number of steps. Ask again more simply.");
             }

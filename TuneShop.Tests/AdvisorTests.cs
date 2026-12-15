@@ -157,6 +157,22 @@ namespace TuneShop.Tests
         }
 
         [Fact]
+        public async Task Ask_NudgesTheModelToFinishBeforeGivingUp()
+        {
+            // The model keeps looking things up for ten rounds, then follows the nudge and proposes.
+            var service = new FakeService();
+            for (int i = 0; i < 10; i++)
+                service.Say(ToolUse("t" + i, "list_parts", new JsonObject()));
+            service.Say(ToolUse("p", "propose_build", Propose("Turbo ve intercooler.", 1, 2)));
+
+            AdvisorReply reply = await Advisor(service).AskAsync("Uzun düşünen model.");
+
+            Assert.NotNull(reply.Proposal);
+            Assert.Contains("Sistem notu", service.Requests[^1].ToJsonString());
+            Assert.DoesNotContain("Sistem notu", service.Requests[0].ToJsonString());
+        }
+
+        [Fact]
         public async Task FollowUpAfterAProposal_JoinsTheToolResultMessage()
         {
             var service = new FakeService()
