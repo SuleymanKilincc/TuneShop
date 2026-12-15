@@ -13,6 +13,11 @@
     <ProjectReference Include="..\TuneShop.Data\TuneShop.Data.csproj" />
   </ItemGroup>
 
+  <!-- The made-up sample cars and parts travel with the program, so a fresh database can be filled on first start. -->
+  <ItemGroup>
+    <Content Include="..\CatalogData\Sample\*.json" Link="CatalogData\Sample\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <!-- DevExpress comes from the installed 26.1 packages; no DevExpress files are kept in the repository. -->
   <ItemGroup>
     <PackageReference Include="DevExpress.Win.Grid" Version="26.1.5" />
