@@ -35,10 +35,11 @@ public class TuningView : XtraUserControl
     private readonly ICustomerVehicleRepository _cars;
     private readonly IVehicleRepository _models;
     private readonly IPartRepository _parts;
+    private readonly IWorkOrderRepository _orders;
 
     // The choices in the two drop-downs, in the same order as their items.
     private List<Customer> _customerList = new List<Customer>();
-    private List<(string Label, int VehicleId)> _carChoices = new List<(string, int)>();
+    private List<(string Label, int VehicleId, CustomerVehicle? Car)> _carChoices = new List<(string, int, CustomerVehicle?)>();
 
     private Build? _build;
     private BuildSummary? _stock;
@@ -75,16 +76,17 @@ public class TuningView : XtraUserControl
     private bool _syncing;
     private bool _animate = true;
 
-    public TuningView() : this(new CustomerRepository(), new CustomerVehicleRepository(), new VehicleRepository(), new PartRepository())
+    public TuningView() : this(new CustomerRepository(), new CustomerVehicleRepository(), new VehicleRepository(), new PartRepository(), new WorkOrderRepository())
     {
     }
 
-    public TuningView(ICustomerRepository customers, ICustomerVehicleRepository cars, IVehicleRepository models, IPartRepository parts)
+    public TuningView(ICustomerRepository customers, ICustomerVehicleRepository cars, IVehicleRepository models, IPartRepository parts, IWorkOrderRepository orders)
     {
         _customers = customers;
         _cars = cars;
         _models = models;
         _parts = parts;
+        _orders = orders;
 
         BuildBody();
         BuildSelectors();
@@ -128,7 +130,10 @@ public class TuningView : XtraUserControl
         var reset = new SimpleButton { Text = "Modifiyeleri sıfırla", Size = new Size(160, 28) };
         reset.Click += (_, _) => ResetBuild();
 
-        bar.Controls.AddRange(new Control[] { _customer, _car, rateCaption, _rate, reset });
+        var quote = new SimpleButton { Text = "Teklif oluştur", Size = new Size(140, 28), Margin = new Padding(10, 0, 0, 0) };
+        quote.Click += (_, _) => SaveQuote();
+
+        bar.Controls.AddRange(new Control[] { _customer, _car, rateCaption, _rate, reset, quote });
         Controls.Add(bar);
     }
 
@@ -422,12 +427,12 @@ public class TuningView : XtraUserControl
             int index = _customer.SelectedIndex;
             if (index <= 0)
             {
-                _carChoices = _models.GetAll().Select(v => ($"{v.Model} ({v.Year})", v.Id)).ToList();
+                _carChoices = _models.GetAll().Select(v => ($"{v.Model} ({v.Year})", v.Id, (CustomerVehicle?)null)).ToList();
             }
             else
             {
                 _carChoices = _cars.GetByCustomer(_customerList[index - 1].Id)
-                    .Select(c => ($"{c.Plate} - {c.Vehicle?.Model}", c.VehicleId))
+                    .Select(c => ($"{c.Plate} - {c.Vehicle?.Model}", c.VehicleId, (CustomerVehicle?)c))
                     .ToList();
             }
 
@@ -472,6 +477,40 @@ public class TuningView : XtraUserControl
 
         _build = new Build(_build.Vehicle);
         Redraw(false);
+    }
+
+    // Writes the build down as a quote for the customer's car and offers it as a PDF.
+    private void SaveQuote()
+    {
+        CustomerVehicle? car = _car.SelectedIndex >= 0 ? _carChoices[_car.SelectedIndex].Car : null;
+        if (_build == null || car == null)
+        {
+            Ui.Info("Teklif için önce bir müşteri ve onun aracını seçin.");
+            return;
+        }
+        if (_build.Upgrades.Count == 0)
+        {
+            Ui.Info("Teklif için en az bir modifiye parça takın.");
+            return;
+        }
+
+        // A build that cannot work properly may still be wanted, but the shop should say so first.
+        IReadOnlyList<string> problems = _build.GetProblems();
+        if (problems.Count > 0
+            && !Ui.Confirm("Bu kombinasyonda uyarılar var:\n\n• " + string.Join("\n• ", problems.Select(Translations.Of)) + "\n\nYine de teklif kaydedilsin mi?"))
+            return;
+
+        WorkOrder order = WorkOrder.From(car, _build, _rate.Value);
+        WorkOrder? saved = null;
+        if (!Ui.Run(() =>
+            {
+                _orders.Add(order);
+                saved = _orders.GetById(order.Id);
+            }) || saved == null)
+            return;
+
+        if (Ui.Confirm($"Teklif {saved.Id:0000} kaydedildi ({saved.GrandTotal.ToString("C2", Turkish)}).\nPDF olarak kaydedilsin mi?"))
+            WorkOrderReport.SaveWithDialog(this, saved);
     }
 
     // ---------------------------------------------------------------- fitting parts

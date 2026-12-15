@@ -46,8 +46,13 @@ internal static class Ui
             "Another customer already has this phone number." => "Bu telefon numarası başka bir müşteride kayıtlı.",
             "A car with this plate is already registered." => "Bu plaka başka bir araçta kayıtlı.",
             "This model cannot be deleted: a customer owns one." => "Bu model silinemez: bir müşterinin bu modelde aracı var.",
-            "Customer not found." or "Vehicle not found." or "Part not found." or "Car not found."
+            "Customer not found." or "Vehicle not found." or "Part not found." or "Car not found." or "Work order not found."
                 => "Kayıt bulunamadı. Başka biri silmiş olabilir; listeyi yenileyin.",
+            "Only a quote can be approved." => "Yalnızca teklif aşamasındaki iş emri onaylanabilir.",
+            "Only an approved order can be completed." => "Bir iş emrini tamamlamak için önce onaylamak gerekir.",
+            "A completed or cancelled order cannot be cancelled." => "Tamamlanmış veya iptal edilmiş iş emri iptal edilemez.",
+            "There is nothing to quote: the build has no upgrades." => "Teklif için en az bir modifiye parça takın.",
+            "A work order needs at least one part." => "İş emrinde en az bir parça olmalı.",
             _ => Translations.Of(e.Message)
         };
     }

@@ -1,4 +1,5 @@
 using TuneShop.Core.Enums;
+using TuneShop.Core.Models;
 using TuneShop.Core.Parts;
 
 namespace TuneShop.WinForms;
@@ -32,6 +33,15 @@ public static class Names
         VehicleType.Sport => "Spor",
         VehicleType.Race => "Yarış",
         _ => type.ToString()
+    };
+
+    public static string Of(WorkOrderStatus status) => status switch
+    {
+        WorkOrderStatus.Quote => "Teklif",
+        WorkOrderStatus.Approved => "Onaylandı",
+        WorkOrderStatus.Completed => "Tamamlandı",
+        WorkOrderStatus.Cancelled => "İptal",
+        _ => status.ToString()
     };
 
     // The label of one field of a part. The same property name can mean different things

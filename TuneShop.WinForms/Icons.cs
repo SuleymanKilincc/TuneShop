@@ -9,7 +9,7 @@ public enum IconKind
     Engine, Turbo, Intercooler, Intake, Exhaust, EcuSoftware, Transmission, Suspension, Brake, Wheel, Tire,
     WeightReduction, Spoiler, BodyKit, Paint,
     // The menu.
-    Customers, Vehicles, Catalog, Workshop
+    Customers, Vehicles, Catalog, Workshop, Orders
 }
 
 // Simple line icons drawn in code on a 24x24 grid, so they stay sharp at any size and take any colour
@@ -198,6 +198,15 @@ public static class Icons
                 g.DrawArc(pen, 11, 2.5f, 9, 9, 150, 280);
                 Line(g, pen, 13, 10, 4.5f, 18.5f);
                 Line(g, pen, 6, 20, 3.5f, 20.5f);
+                break;
+
+            // A clipboard with a few lines of text.
+            case IconKind.Orders:
+                Rect(g, pen, 5, 4.5f, 14, 17);
+                Rect(g, pen, 9, 2.5f, 6, 4);
+                Line(g, pen, 8.5f, 11, 15.5f, 11);
+                Line(g, pen, 8.5f, 14.5f, 15.5f, 14.5f);
+                Line(g, pen, 8.5f, 18, 12.5f, 18);
                 break;
         }
 
