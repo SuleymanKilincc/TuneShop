@@ -127,6 +127,77 @@ namespace TuneShop.Data.Migrations
                     b.ToTable("Vehicles");
                 });
 
+            modelBuilder.Entity("TuneShop.Core.Models.WorkOrder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("CustomerVehicleId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("HourlyRate")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerVehicleId");
+
+                    b.ToTable("WorkOrders");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Models.WorkOrderLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<decimal>("LaborHours")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<int?>("PartId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PartName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.Property<int>("WorkOrderId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PartId");
+
+                    b.HasIndex("WorkOrderId");
+
+                    b.ToTable("WorkOrderLines");
+                });
+
             modelBuilder.Entity("TuneShop.Core.Parts.Part", b =>
                 {
                     b.Property<int>("Id")
@@ -415,12 +486,42 @@ namespace TuneShop.Data.Migrations
                     b.Navigation("Vehicle");
                 });
 
+            modelBuilder.Entity("TuneShop.Core.Models.WorkOrder", b =>
+                {
+                    b.HasOne("TuneShop.Core.Models.CustomerVehicle", "CustomerVehicle")
+                        .WithMany()
+                        .HasForeignKey("CustomerVehicleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CustomerVehicle");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Models.WorkOrderLine", b =>
+                {
+                    b.HasOne("TuneShop.Core.Parts.Part", null)
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("TuneShop.Core.Models.WorkOrder", null)
+                        .WithMany("Lines")
+                        .HasForeignKey("WorkOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("TuneShop.Core.Parts.Part", b =>
                 {
                     b.HasOne("TuneShop.Core.Models.Vehicle", null)
                         .WithMany()
                         .HasForeignKey("StockForVehicleId")
                         .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Models.WorkOrder", b =>
+                {
+                    b.Navigation("Lines");
                 });
 #pragma warning restore 612, 618
         }

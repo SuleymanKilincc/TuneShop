@@ -15,6 +15,8 @@ namespace TuneShop.Data
         public DbSet<Vehicle> Vehicles => Set<Vehicle>();
         public DbSet<CustomerVehicle> CustomerVehicles => Set<CustomerVehicle>();
         public DbSet<Part> Parts => Set<Part>();
+        public DbSet<WorkOrder> WorkOrders => Set<WorkOrder>();
+        public DbSet<WorkOrderLine> WorkOrderLines => Set<WorkOrderLine>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -46,6 +48,33 @@ namespace TuneShop.Data
 
                 // A catalog model cannot be deleted while someone owns one.
                 car.HasOne(c => c.Vehicle).WithMany().HasForeignKey(c => c.VehicleId).OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<WorkOrder>(order =>
+            {
+                order.Property(o => o.HourlyRate).HasPrecision(12, 2);
+                order.Property(o => o.Status).HasConversion<string>().HasMaxLength(20);
+
+                // The totals are worked out from the lines, so they are not stored.
+                order.Ignore(o => o.PartsTotal);
+                order.Ignore(o => o.LaborHours);
+                order.Ignore(o => o.LaborTotal);
+                order.Ignore(o => o.GrandTotal);
+
+                // A car with work orders cannot be deleted: the history must stay readable.
+                order.HasOne(o => o.CustomerVehicle).WithMany().HasForeignKey(o => o.CustomerVehicleId).OnDelete(DeleteBehavior.Restrict);
+                order.HasMany(o => o.Lines).WithOne().HasForeignKey(l => l.WorkOrderId).OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<WorkOrderLine>(line =>
+            {
+                line.Property(l => l.PartName).HasMaxLength(100);
+                line.Property(l => l.Category).HasConversion<string>().HasMaxLength(20);
+                line.Property(l => l.Price).HasPrecision(12, 2);
+                line.Property(l => l.LaborHours).HasPrecision(5, 2);
+
+                // The part may be removed from the catalog later; the line keeps its name and price.
+                line.HasOne<Part>().WithMany().HasForeignKey(l => l.PartId).OnDelete(DeleteBehavior.SetNull);
             });
 
             modelBuilder.MapParts();
