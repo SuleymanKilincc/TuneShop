@@ -83,7 +83,7 @@ public sealed class PartEditForm : FormDialog
             }
             catch (Exception e) when (e is TargetInvocationException or ArgumentException)
             {
-                ok = Problem(editor, $"{caption}: {Plain(e)}");
+                ok = Problem(editor, $"{caption}: {Translations.Of(Plain(e))}");
             }
         }
 
