@@ -126,7 +126,8 @@ public class CustomersView : XtraUserControl
             Dock = DockStyle.Fill,
             Horizontal = false,
             SplitterPosition = 300,
-            FixedPanel = SplitFixedPanel.None
+            // The customer list keeps its height; the cars below take what is left.
+            FixedPanel = SplitFixedPanel.Panel1
         };
         split.Panel1.Controls.Add(_grid);
         split.Panel2.Controls.Add(_carGrid);

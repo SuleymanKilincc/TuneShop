@@ -686,7 +686,7 @@ public class TuningView : XtraUserControl
             rows.Add(StatRow.Of(_stock.Grip, now.Grip, StatFormats[6], true));
 
             _class.Text = now.Rating.Class.ToString();
-            _class.Appearance.ForeColor = ClassColor(now.Rating.Class);
+            _class.Appearance.ForeColor = Theme.ClassColor(now.Rating.Class);
             _index.Text = $"Performans indeksi {now.Rating.Index}";
         }
         else
@@ -770,16 +770,6 @@ public class TuningView : XtraUserControl
             ? "Bu kombinasyonda sorun yok."
             : string.Join(Environment.NewLine, problems.Select(p => "• " + Translations.Of(p)));
     }
-
-    private static Color ClassColor(PerformanceClass performanceClass) => performanceClass switch
-    {
-        PerformanceClass.D => Color.FromArgb(158, 158, 158),
-        PerformanceClass.C => Color.FromArgb(76, 175, 80),
-        PerformanceClass.B => Color.FromArgb(33, 150, 243),
-        PerformanceClass.A => Color.FromArgb(255, 152, 0),
-        PerformanceClass.S => Color.FromArgb(224, 64, 251),
-        _ => Color.FromArgb(244, 67, 54)
-    };
 
     // ---------------------------------------------------------------- a part as a card
 

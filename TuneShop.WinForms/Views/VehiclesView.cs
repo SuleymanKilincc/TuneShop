@@ -3,6 +3,7 @@ using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using TuneShop.Core.Dyno;
+using TuneShop.Core.Enums;
 using TuneShop.Core.Models;
 using TuneShop.Core.Parts;
 using TuneShop.Core.Repositories;
@@ -36,6 +37,15 @@ public class VehiclesView : XtraUserControl
         BuildBody();
 
         _view.FocusedRowChanged += (_, _) => ShowFactoryParts();
+        _view.RowCellStyle += (_, e) =>
+        {
+            // The class is the one cell people look for first, so it gets its class colour.
+            if (e.Column.FieldName == nameof(VehicleRow.Rating) && _view.GetRow(e.RowHandle) is VehicleRow row)
+            {
+                e.Appearance.ForeColor = Theme.ClassColor(row.Class);
+                e.Appearance.Font = new Font(e.Appearance.Font, FontStyle.Bold);
+            }
+        };
         _view.DoubleClick += (_, _) => EditSelected();
         Load += (_, _) => Reload();
     }
@@ -71,8 +81,9 @@ public class VehiclesView : XtraUserControl
         {
             Dock = DockStyle.Fill,
             Horizontal = false,
-            SplitterPosition = 330,
-            FixedPanel = SplitFixedPanel.None
+            SplitterPosition = 300,
+            // The model list keeps its height; the factory parts below take what is left.
+            FixedPanel = SplitFixedPanel.Panel1
         };
         split.Panel1.Controls.Add(_grid);
         split.Panel2.Controls.Add(_factoryGrid);
@@ -204,6 +215,8 @@ public class VehiclesView : XtraUserControl
         public double? ZeroToHundred { get; }
         public double TopSpeed { get; }
         public string Rating { get; }
+        [Browsable(false)]
+        public PerformanceClass Class { get; }
 
         public VehicleRow(Vehicle vehicle)
         {
@@ -212,6 +225,7 @@ public class VehiclesView : XtraUserControl
             ZeroToHundred = PerformanceCalculator.CalculateZeroToHundredSeconds(build) is double s ? Math.Round(s, 1) : null;
             TopSpeed = Math.Round(PerformanceCalculator.CalculateTopSpeedKmh(build));
             PerformanceRating rating = PerformanceCalculator.CalculateRating(build);
+            Class = rating.Class;
             Rating = $"{rating.Class}  {rating.Index}";
         }
     }
