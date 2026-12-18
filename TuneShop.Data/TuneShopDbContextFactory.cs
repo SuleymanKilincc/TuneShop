@@ -15,7 +15,7 @@ namespace TuneShop.Data
         {
             string connection = FindConnectionString()
                 ?? throw new InvalidOperationException(
-                    $"No database connection is set. Run: dotnet user-secrets set \"ConnectionStrings:{ConnectionName}\" \"<connection string>\" --project TuneShop.Data");
+                    $"No database connection is set. Run: dotnet user-secrets set \"ConnectionStrings:{ConnectionName}\" \"<connection string>\" --project TuneShop.Data, or enter it in the program's connection window.");
 
             return Build(connection);
         }
@@ -28,11 +28,7 @@ namespace TuneShop.Data
 
         private static string? FindConnectionString()
         {
-            IConfiguration configuration = new ConfigurationBuilder()
-                .AddUserSecrets<TuneShopDbContextFactory>()
-                .Build();
-
-            return configuration.GetConnectionString(ConnectionName);
+            return LocalSettings.Load().GetConnectionString(ConnectionName);
         }
 
         private static TuneShopDbContext Build(string? connection)

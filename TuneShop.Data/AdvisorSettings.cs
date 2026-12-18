@@ -21,9 +21,7 @@ namespace TuneShop.Data
         // Null when no key has been set; the screen then explains how to set one.
         public static AdvisorConfig? Find()
         {
-            IConfiguration settings = new ConfigurationBuilder()
-                .AddUserSecrets<TuneShopDbContextFactory>()
-                .Build();
+            IConfiguration settings = LocalSettings.Load();
 
             string? gemini = Value(settings, GeminiKeyName);
             if (gemini != null)
