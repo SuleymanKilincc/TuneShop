@@ -1,0 +1,16 @@
+﻿TuneShop kurulumu
+
+Bu program bir modifiye atölyesi yönetim sistemidir. Çalışması için bilgisayarda
+PostgreSQL (sürüm 14 veya üstü) kurulu ve açık olmalıdır.
+
+İlk açılışta "Veritabanı bağlantısı" penceresi çıkar:
+  - Sunucu, port, kullanıcı ve parolayı yazın (PostgreSQL kurarken belirlediğiniz bilgiler).
+  - Veritabanı adı olarak tuneshop yazılı kalabilir; yoksa program kendisi oluşturur.
+  - Parola yalnızca bu bilgisayarda, kullanıcı klasörünüzde saklanır.
+  - Gemini API anahtarı isteğe bağlıdır; yapay zekâ danışmanı için gerekir.
+
+Ardından program tablolarını kurar ve örnek araç ve parçaları yüklemeyi önerir.
+Örnek veriler uydurma markalardan oluşur.
+
+Kaldırmak için Windows "Uygulamalar" listesinden TuneShop'u kaldırın.
+Veritabanınız ve ayarlarınız silinmez.

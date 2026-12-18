@@ -149,9 +149,20 @@ Gerekenler: Windows, **.NET 10 SDK**, **PostgreSQL** ve **DevExpress WinForms 26
    dotnet test
    ```
 
+### Kurulum dosyası (.exe)
+
+Kaynak kodu derlemek istemeyenler için bir Windows kurulum sihirbazı üretilir (Inno Setup, yönetici izni gerekmez, .NET ayrıca kurulmaz):
+
+```powershell
+dotnet publish TuneShop.WinForms -c Release -r win-x64 --self-contained true -o publish
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" /DSourceDir="$PWD\publish" installer\TuneShop.iss
+```
+
+Çıktı `installer/Output/TuneShop_Kurulum.exe` olur (yaklaşık 90 MB; DevExpress dosyaları içerdiği için repoya konmaz, ayrıca teslim edilir). Kurulu programda veritabanı bilgisi, ilk açılışta çıkan **Veritabanı bağlantısı** penceresine yazılır ve `%AppData%\TuneShop\settings.json` içinde, yalnızca o kullanıcının klasöründe saklanır.
+
 ## Güvenlik
 
-- API anahtarı, veri tabanı parolası ve bağlantı dizesi **hiçbir dosyada** tutulmaz; .NET user secrets (bilgisayarda, proje klasörünün dışında) kullanılır.
+- API anahtarı, veri tabanı parolası ve bağlantı dizesi **projede ve repoda hiçbir dosyada** tutulmaz; geliştirirken .NET user secrets, kurulu programda kullanıcının kendi `%AppData%\TuneShop` klasörü kullanılır (ikisi de proje klasörünün dışındadır).
 - Anahtar yalnızca HTTP başlığında gider; hata mesajlarına ve günlüklere yazılmaz (testle doğrulandı).
 - DevExpress dosyaları ve lisansı depoda yoktur.
 - Depodaki katalog **uydurma** marka ve modellerden oluşur; gerçek marka adı, logo veya fotoğraf yoktur.

@@ -486,3 +486,6 @@ TuneShop_Notlar.pdf
 
 # Personal catalog with real brand names and pictures stays on this PC
 /CatalogData/Local/
+
+# Kurulum dosyası çıktısı (derlenmiş .exe repoya girmez)
+/installer/Output/
