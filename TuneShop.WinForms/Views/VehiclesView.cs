@@ -108,6 +108,7 @@ public class VehiclesView : XtraUserControl
             Column(nameof(VehicleRow.Model), "Model", 200);
             Column(nameof(VehicleRow.Year), "Yıl", 70);
             Column(nameof(VehicleRow.Type), "Tür", 90);
+            Column(nameof(VehicleRow.Drivetrain), "Çekiş", 120);
             Column(nameof(VehicleRow.Horsepower), "Güç (hp)", 90);
             Column(nameof(VehicleRow.Torque), "Tork (Nm)", 100);
             Column(nameof(VehicleRow.Weight), "Ağırlık (kg)", 110);
@@ -209,6 +210,7 @@ public class VehiclesView : XtraUserControl
         public string Model => Vehicle.Model;
         public int Year => Vehicle.Year;
         public string Type => Names.Of(Vehicle.Type);
+        public string Drivetrain => Names.Of(Vehicle.Drivetrain);
         public int Horsepower => Vehicle.Horsepower;
         public int Torque => Vehicle.Torque;
         public double Weight => Vehicle.Weight;

@@ -35,6 +35,14 @@ public static class Names
         _ => type.ToString()
     };
 
+    public static string Of(Drivetrain drivetrain) => drivetrain switch
+    {
+        Drivetrain.Rwd => "Arkadan itişli",
+        Drivetrain.Fwd => "Önden çekişli",
+        Drivetrain.Awd => "Dört çeker",
+        _ => drivetrain.ToString()
+    };
+
     public static string Of(WorkOrderStatus status) => status switch
     {
         WorkOrderStatus.Quote => "Teklif",

@@ -1,6 +1,6 @@
 [
   {
-    "model": "Kestrel City", "year": 2020, "type": "Street", "horsepower": 95, "torque": 140, "weight": 1050,
+    "model": "Kestrel City", "year": 2020, "type": "Street", "drivetrain": "Fwd", "horsepower": 95, "torque": 140, "weight": 1050,
     "dragCoefficient": 0.31, "frontalAreaM2": 2.10,
     "stockParts": [
       { "type": "Engine", "name": "Kestrel 1.2 Inline-3", "price": 0, "weight": 95, "cylinders": 3, "displacementCc": 1199, "horsepower": 95, "torque": 140, "maxRpm": 6200, "fuelType": "Petrol" },
@@ -17,7 +17,7 @@
     ]
   },
   {
-    "model": "Norden Wagon", "year": 2016, "type": "Street", "horsepower": 150, "torque": 320, "weight": 1480,
+    "model": "Norden Wagon", "year": 2016, "type": "Street", "drivetrain": "Awd", "horsepower": 150, "torque": 320, "weight": 1480,
     "dragCoefficient": 0.30, "frontalAreaM2": 2.30,
     "stockParts": [
       { "type": "Engine", "name": "Norden 2.0 Turbo Diesel", "price": 0, "weight": 160, "cylinders": 4, "displacementCc": 1968, "horsepower": 150, "torque": 320, "maxRpm": 5000, "fuelType": "Diesel" },
@@ -36,7 +36,7 @@
     ]
   },
   {
-    "model": "Aster Volta GT", "year": 2018, "type": "Sport", "horsepower": 200, "torque": 250, "weight": 1250,
+    "model": "Aster Volta GT", "year": 2018, "type": "Sport", "drivetrain": "Rwd", "horsepower": 200, "torque": 250, "weight": 1250,
     "dragCoefficient": 0.29, "frontalAreaM2": 2.05,
     "stockParts": [
       { "type": "Engine", "name": "Aster 2.0 Inline-4", "price": 0, "weight": 145, "cylinders": 4, "displacementCc": 1998, "horsepower": 200, "torque": 250, "maxRpm": 7000, "fuelType": "Petrol" },
@@ -53,7 +53,7 @@
     ]
   },
   {
-    "model": "Vireo RS", "year": 2021, "type": "Sport", "horsepower": 280, "torque": 380, "weight": 1420,
+    "model": "Vireo RS", "year": 2021, "type": "Sport", "drivetrain": "Fwd", "horsepower": 280, "torque": 380, "weight": 1420,
     "dragCoefficient": 0.32, "frontalAreaM2": 2.20,
     "stockParts": [
       { "type": "Engine", "name": "Vireo 2.0 Turbo", "price": 0, "weight": 150, "cylinders": 4, "displacementCc": 1998, "horsepower": 280, "torque": 380, "maxRpm": 6800, "fuelType": "Petrol" },
@@ -72,7 +72,7 @@
     ]
   },
   {
-    "model": "Borealis V8", "year": 2019, "type": "Sport", "horsepower": 450, "torque": 560, "weight": 1750,
+    "model": "Borealis V8", "year": 2019, "type": "Sport", "drivetrain": "Rwd", "horsepower": 450, "torque": 560, "weight": 1750,
     "dragCoefficient": 0.34, "frontalAreaM2": 2.30,
     "stockParts": [
       { "type": "Engine", "name": "Borealis 5.0 V8", "price": 0, "weight": 215, "cylinders": 8, "displacementCc": 4999, "horsepower": 450, "torque": 560, "maxRpm": 6800, "fuelType": "Petrol" },
@@ -89,7 +89,7 @@
     ]
   },
   {
-    "model": "Tempest R", "year": 2022, "type": "Race", "horsepower": 520, "torque": 600, "weight": 1380,
+    "model": "Tempest R", "year": 2022, "type": "Race", "drivetrain": "Awd", "horsepower": 520, "torque": 600, "weight": 1380,
     "dragCoefficient": 0.33, "frontalAreaM2": 2.00,
     "stockParts": [
       { "type": "Engine", "name": "Tempest 3.0 Twin-Turbo Inline-6", "price": 0, "weight": 180, "cylinders": 6, "displacementCc": 2998, "horsepower": 520, "torque": 600, "maxRpm": 7500, "fuelType": "Petrol" },

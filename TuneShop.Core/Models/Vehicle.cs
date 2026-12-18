@@ -15,6 +15,9 @@ namespace TuneShop.Core.Models
         public VehicleType Type { get; set; }
         public int Year { get; set; }
 
+        // Most tuning cars are rear-wheel drive, so that is what a car is unless it says otherwise.
+        public Drivetrain Drivetrain { get; set; } = Drivetrain.Rwd;
+
         private double _weight;
         public double Weight
         {

@@ -117,6 +117,21 @@ public abstract class FormDialog : XtraForm
         return combo;
     }
 
+    // A choice among the values of an enum, shown with the words the person at the counter uses.
+    protected static ComboBoxEdit Choice<TEnum>(TEnum selected, Func<TEnum, string> label) where TEnum : struct, Enum
+    {
+        var combo = new ComboBoxEdit();
+        combo.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+        TEnum[] values = Enum.GetValues<TEnum>();
+        combo.Properties.Items.AddRange(values.Select(label).ToArray());
+        combo.SelectedIndex = Array.IndexOf(values, selected);
+        return combo;
+    }
+
+    // The value picked in a combo made with Choice<TEnum>.
+    protected static TEnum Picked<TEnum>(ComboBoxEdit combo) where TEnum : struct, Enum =>
+        Enum.GetValues<TEnum>()[combo.SelectedIndex];
+
     private void TrySave()
     {
         _errors.ClearErrors();

@@ -36,6 +36,7 @@ namespace TuneShop.Data
 
                 // Saved as text ("Sport") so the table can be read without knowing the numbers.
                 vehicle.Property(v => v.Type).HasConversion<string>().HasMaxLength(20);
+                vehicle.Property(v => v.Drivetrain).HasConversion<string>().HasMaxLength(10);
             });
 
             modelBuilder.Entity<CustomerVehicle>(car =>

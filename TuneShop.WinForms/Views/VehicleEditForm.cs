@@ -12,6 +12,7 @@ public sealed class VehicleEditForm : FormDialog
     private readonly TextEdit _model = new TextEdit();
     private readonly SpinEdit _year;
     private readonly ComboBoxEdit _type;
+    private readonly ComboBoxEdit _drivetrain;
     private readonly SpinEdit _horsepower;
     private readonly SpinEdit _torque;
     private readonly SpinEdit _weight;
@@ -29,7 +30,8 @@ public sealed class VehicleEditForm : FormDialog
         _model.Properties.MaxLength = 100;
         _model.Properties.NullValuePrompt = "Örnek: Aster Volta GT";
         _year = Number(existing?.Year ?? DateTime.Now.Year, 1900, 2100);
-        _type = Choice(typeof(VehicleType), existing?.Type ?? VehicleType.Street);
+        _type = Choice(existing?.Type ?? VehicleType.Street, Names.Of);
+        _drivetrain = Choice(existing?.Drivetrain ?? Drivetrain.Rwd, Names.Of);
         _horsepower = Number(existing?.Horsepower ?? 100, 1, 3000);
         _torque = Number(existing?.Torque ?? 150, 1, 4000);
         _weight = Number((decimal)(existing?.Weight ?? 1200), 1, 10000, 0);
@@ -39,6 +41,7 @@ public sealed class VehicleEditForm : FormDialog
         AddRow("Model *", _model);
         AddRow("Yıl", _year);
         AddRow("Tür", _type);
+        AddRow("Çekiş", _drivetrain);
         AddRow("Güç (hp)", _horsepower);
         AddRow("Tork (Nm)", _torque);
         AddRow("Ağırlık (kg)", _weight);
@@ -59,12 +62,13 @@ public sealed class VehicleEditForm : FormDialog
         if (!ok)
             return false;
 
-        var type = Enum.Parse<VehicleType>((string)_type.SelectedItem);
+        var type = Picked<VehicleType>(_type);
         Vehicle vehicle = _existing ?? new Vehicle(model, 1, 1, 1, type, DateTime.Now.Year);
 
         vehicle.Model = model;
         vehicle.Year = (int)_year.Value;
         vehicle.Type = type;
+        vehicle.Drivetrain = Picked<Drivetrain>(_drivetrain);
         vehicle.Horsepower = (int)_horsepower.Value;
         vehicle.Torque = (int)_torque.Value;
         vehicle.Weight = (double)_weight.Value;

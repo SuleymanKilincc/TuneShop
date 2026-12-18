@@ -10,14 +10,27 @@ namespace TuneShop.Core.Dyno
         private const double AirDensity = 1.2;          // kg/m3
         private const double RollingResistance = 0.012; // tire on asphalt
         private const double Gravity = 9.81;
-        private const double DrivetrainEfficiency = 0.85;
         private const double WattsPerHorsepower = 735.5;
 
         // Spinning wheels, shafts and gears also have to be sped up, which adds to the mass felt.
         private const double RotationalInertia = 1.05;
 
-        // The share of the car's weight pressing on the driven wheels while accelerating (weight shifts to the rear).
-        private const double DrivenWeightShare = 0.65;
+        // Share of the engine power that reaches the road. Four driven wheels need more shafts and gears, so they lose more.
+        private static double Efficiency(Drivetrain drivetrain) => drivetrain switch
+        {
+            Drivetrain.Fwd => 0.88,
+            Drivetrain.Awd => 0.80,
+            _ => 0.85
+        };
+
+        // The share of the car's weight pressing on the driven wheels while accelerating. Weight shifts to the rear,
+        // which helps a rear-wheel-drive car, hurts a front-wheel-drive one, and an all-wheel-drive car uses all of it.
+        private static double DrivenWeightShare(Drivetrain drivetrain) => drivetrain switch
+        {
+            Drivetrain.Fwd => 0.50,
+            Drivetrain.Awd => 1.0,
+            _ => 0.65
+        };
 
         // Gear one reaches this many times less speed than the top gear at the same engine speed.
         private const double GearSpread = 3.8;
@@ -46,7 +59,7 @@ namespace TuneShop.Core.Dyno
                 .ToArray();
 
             double mass = build.GetTotalWeight();
-            double tractionLimit = build.GetTireGrip() * mass * Gravity * DrivenWeightShare;
+            double tractionLimit = build.GetTireGrip() * mass * Gravity * DrivenWeightShare(build.Vehicle.Drivetrain);
             double redlineSpeed = curve.RedlineRpm * 2 * Math.PI / 60;
             int launchRpm = curve.PeakTorque.Rpm;
 
@@ -69,7 +82,7 @@ namespace TuneShop.Core.Dyno
                 }
 
                 double torque = curve.TorqueAt(Math.Min(rpm, curve.RedlineRpm));
-                double driveForce = Math.Min(torque * DrivetrainEfficiency * redlineSpeed / gearTopSpeed[gear], tractionLimit);
+                double driveForce = Math.Min(torque * Efficiency(build.Vehicle.Drivetrain) * redlineSpeed / gearTopSpeed[gear], tractionLimit);
                 double acceleration = (driveForce - GetResistance(build, speed)) / (mass * RotationalInertia);
 
                 speed += acceleration * TimeStep;
@@ -134,7 +147,7 @@ namespace TuneShop.Core.Dyno
         // The speed at which the engine can no longer beat air drag and rolling resistance.
         public static double CalculateTopSpeedKmh(Build build)
         {
-            double wheelPower = build.GetTotalHorsepower() * WattsPerHorsepower * DrivetrainEfficiency;
+            double wheelPower = build.GetTotalHorsepower() * WattsPerHorsepower * Efficiency(build.Vehicle.Drivetrain);
             double dragFactor = 0.5 * AirDensity * build.Vehicle.DragCoefficient * build.Vehicle.FrontalAreaM2;
             double rollingForce = RollingResistance * build.GetTotalWeight() * Gravity;
 

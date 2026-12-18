@@ -97,6 +97,11 @@ namespace TuneShop.Data.Migrations
                     b.Property<double>("DragCoefficient")
                         .HasColumnType("double precision");
 
+                    b.Property<string>("Drivetrain")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
                     b.Property<double>("FrontalAreaM2")
                         .HasColumnType("double precision");
 
