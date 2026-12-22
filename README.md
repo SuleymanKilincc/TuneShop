@@ -17,6 +17,8 @@ hesaplar, fiyatı çıkarır, teklif PDF'i verir ve her şeyi veri tabanına kay
 - **Garaj görünümü:** araba kodla çizilir; boya, jant, spoiler, body kit ve alçaltma çizime yansır.
 - **Teklif ve iş emri:** modifiye teklife dönüşür, veri tabanına yazılır, A4 PDF olarak alınır. Durum akışı: Teklif → Onaylandı → Tamamlandı (ya da İptal). Teklifteki fiyatlar katalog fiyatı değişse bile sabit kalır.
 - **Yapay zekâ danışmanı:** müşterinin isteğini (bütçe, kullanım şekli) dinler, kataloğa bakar, kombinasyonları **hesaplama motoruna hesaplatır** ve denetlenmiş bir modifiye önerir. Tek tıkla araca takılır.
+- **Randevu takvimi:** hangi araç ne zaman gelecek (DevExpress Scheduler). Atölyede iki lift var; üçüncü araç aynı saate yazılamaz.
+- **Panel:** tamamlanan ciro, bekleyen teklifler, iş emirlerinin durumu ve en çok istenen parçalar grafikle.
 
 ## Ekran görüntüleri
 
@@ -25,6 +27,7 @@ hesaplar, fiyatı çıkarır, teklif PDF'i verir ve her şeyi veri tabanına kay
 | ![Özet](docs/images/summary.png) **Özet:** fabrika ile şimdiki değerler | ![Dyno](docs/images/dyno.png) **Dyno:** güç ve tork eğrisi |
 | ![Danışman](docs/images/advisor.png) **Yapay zekâ danışmanı** | ![İş emirleri](docs/images/orders.png) **İş emirleri** |
 | ![Müşteriler](docs/images/customers.png) **Müşteriler** | ![Parça kataloğu](docs/images/parts.png) **Parça kataloğu** |
+| ![Randevular](docs/images/calendar.png) **Randevu takvimi** | ![Panel](docs/images/dashboard.png) **Panel** |
 
 Teklif PDF'i:
 
@@ -46,7 +49,7 @@ TuneShop.Tests ─────────────────────�
 | `TuneShop.Core` | Parça sınıf ağacı, `Vehicle`, `Build`, `WorkOrder`, hesaplama (`DynoCalculator`, `PerformanceCalculator`), katalog içe aktarma, yapay zekâ danışmanı. Arayüz ve veri tabanı bağımlılığı yok. |
 | `TuneShop.Data` | Entity Framework Core + PostgreSQL: bağlam, tablolar, migration'lar, repository'ler. |
 | `TuneShop.WinForms` | DevExpress ekranları, teklif PDF'i (DevExpress Reporting), araba çizimi. |
-| `TuneShop.Tests` | xUnit birim testleri (motor, doğrulama, iş emri, danışman). |
+| `TuneShop.Tests` | xUnit birim testleri (motor, doğrulama, iş emri, randevu, panel özeti, danışman). |
 | `TuneShop.ConsoleApp` | Projenin ilk günlerinden kalma küçük konsol denemesi. |
 | `CatalogData/Sample` | Örnek araç ve parçalar (JSON). Uydurma markalar. |
 
