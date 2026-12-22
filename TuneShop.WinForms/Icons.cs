@@ -9,7 +9,7 @@ public enum IconKind
     Engine, Turbo, Intercooler, Intake, Exhaust, EcuSoftware, Transmission, Suspension, Brake, Wheel, Tire,
     WeightReduction, Spoiler, BodyKit, Paint,
     // The menu.
-    Customers, Vehicles, Catalog, Workshop, Orders, Dashboard
+    Customers, Vehicles, Catalog, Workshop, Orders, Dashboard, Calendar
 }
 
 // Simple line icons drawn in code on a 24x24 grid, so they stay sharp at any size and take any colour
@@ -207,6 +207,17 @@ public static class Icons
                 Line(g, pen, 8.5f, 11, 15.5f, 11);
                 Line(g, pen, 8.5f, 14.5f, 15.5f, 14.5f);
                 Line(g, pen, 8.5f, 18, 12.5f, 18);
+                break;
+
+            // A wall calendar with two rings and a few days.
+            case IconKind.Calendar:
+                Rect(g, pen, 3.5f, 5, 17, 16);
+                Line(g, pen, 3.5f, 10, 20.5f, 10);
+                Line(g, pen, 8, 3, 8, 7);
+                Line(g, pen, 16, 3, 16, 7);
+                foreach (float x in new[] { 8f, 12f, 16f })
+                    foreach (float y in new[] { 13.5f, 17.5f })
+                        g.FillEllipse(fill, x - 1, y - 1, 2, 2);
                 break;
 
             // Three bars standing on a line.

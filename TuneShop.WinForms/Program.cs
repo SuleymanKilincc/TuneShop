@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace TuneShop.WinForms;
 
 static class Program
@@ -6,6 +8,11 @@ static class Program
     static void Main()
     {
         ApplicationConfiguration.Initialize();
+
+        // The screens are in Turkish, so dates and numbers are too, whatever Windows is set to.
+        var turkish = new CultureInfo("tr-TR");
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = turkish;
+        CultureInfo.CurrentCulture = turkish;
 
         Theme.Apply();
 

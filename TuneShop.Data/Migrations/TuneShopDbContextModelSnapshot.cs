@@ -22,6 +22,37 @@ namespace TuneShop.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("TuneShop.Core.Models.Appointment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CustomerVehicleId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("End")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime>("Start")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerVehicleId");
+
+                    b.HasIndex("Start");
+
+                    b.ToTable("Appointments");
+                });
+
             modelBuilder.Entity("TuneShop.Core.Models.Customer", b =>
                 {
                     b.Property<int>("Id")
@@ -470,6 +501,17 @@ namespace TuneShop.Data.Migrations
                         .HasColumnType("character varying(20)");
 
                     b.HasDiscriminator().HasValue("Wheel");
+                });
+
+            modelBuilder.Entity("TuneShop.Core.Models.Appointment", b =>
+                {
+                    b.HasOne("TuneShop.Core.Models.CustomerVehicle", "CustomerVehicle")
+                        .WithMany()
+                        .HasForeignKey("CustomerVehicleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CustomerVehicle");
                 });
 
             modelBuilder.Entity("TuneShop.Core.Models.CustomerVehicle", b =>

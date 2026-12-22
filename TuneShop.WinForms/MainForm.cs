@@ -35,6 +35,7 @@ public class MainForm : XtraForm
         AddScreen("Parça Kataloğu", IconKind.Catalog, () => new PartsView());
         AddScreen("Modifiye Atölyesi", IconKind.Workshop, () => new TuningView());
         AddScreen("İş Emirleri", IconKind.Orders, () => new WorkOrdersView());
+        AddScreen("Randevular", IconKind.Calendar, () => new CalendarView());
         AddScreen("Panel", IconKind.Dashboard, () => new DashboardView());
 
         Load += (_, _) => Open("Müşteriler");

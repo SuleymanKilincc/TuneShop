@@ -17,6 +17,7 @@ namespace TuneShop.Data
         public DbSet<Part> Parts => Set<Part>();
         public DbSet<WorkOrder> WorkOrders => Set<WorkOrder>();
         public DbSet<WorkOrderLine> WorkOrderLines => Set<WorkOrderLine>();
+        public DbSet<Appointment> Appointments => Set<Appointment>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -76,6 +77,15 @@ namespace TuneShop.Data
 
                 // The part may be removed from the catalog later; the line keeps its name and price.
                 line.HasOne<Part>().WithMany().HasForeignKey(l => l.PartId).OnDelete(DeleteBehavior.SetNull);
+            });
+
+            modelBuilder.Entity<Appointment>(appointment =>
+            {
+                appointment.Property(a => a.Note).HasMaxLength(200);
+                appointment.HasIndex(a => a.Start);
+
+                // A car that is removed takes its bookings with it; they are plans, not history.
+                appointment.HasOne(a => a.CustomerVehicle).WithMany().HasForeignKey(a => a.CustomerVehicleId).OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.MapParts();

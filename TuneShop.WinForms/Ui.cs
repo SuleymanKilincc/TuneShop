@@ -46,7 +46,7 @@ internal static class Ui
             "Another customer already has this phone number." => "Bu telefon numarası başka bir müşteride kayıtlı.",
             "A car with this plate is already registered." => "Bu plaka başka bir araçta kayıtlı.",
             "This model cannot be deleted: a customer owns one." => "Bu model silinemez: bir müşterinin bu modelde aracı var.",
-            "Customer not found." or "Vehicle not found." or "Part not found." or "Car not found." or "Work order not found."
+            "Customer not found." or "Vehicle not found." or "Part not found." or "Car not found." or "Work order not found." or "Appointment not found."
                 => "Kayıt bulunamadı. Başka biri silmiş olabilir; listeyi yenileyin.",
             "The AI service rejected the API key." => "Yapay zekâ servisi anahtarı kabul etmedi. Anahtarı kontrol edin.",
             "The AI service is busy or the usage limit is reached. Try again in a minute." => "Yapay zekâ servisi meşgul veya kullanım sınırına ulaşıldı. Bir dakika sonra tekrar deneyin.",
@@ -55,6 +55,9 @@ internal static class Ui
             "The AI service cannot be reached. Check the internet connection." => "Yapay zekâ servisine ulaşılamadı. İnternet bağlantısını kontrol edin.",
             "The AI service sent an answer that could not be read." => "Yapay zekâ servisinin cevabı okunamadı.",
             "The advisor could not finish in a reasonable number of steps. Ask again more simply." => "Danışman makul sürede sonuca varamadı. İsteği daha sade yazıp tekrar deneyin.",
+            "An appointment must end after it starts." => "Bitiş saati başlangıçtan sonra olmalı.",
+            "This car already has an appointment at that time." => "Bu aracın o saatte başka bir randevusu var.",
+            "All lifts are taken at that time." => "O saatte iki lift de dolu. Başka bir saat seçin.",
             "Only a quote can be approved." => "Yalnızca teklif aşamasındaki iş emri onaylanabilir.",
             "Only an approved order can be completed." => "Bir iş emrini tamamlamak için önce onaylamak gerekir.",
             "A completed or cancelled order cannot be cancelled." => "Tamamlanmış veya iptal edilmiş iş emri iptal edilemez.",
