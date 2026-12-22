@@ -108,12 +108,14 @@ public abstract class FormDialog : XtraForm
         return spin;
     }
 
-    protected static ComboBoxEdit Choice(Type enumType, object selected)
+    // The same for an enum type that is only known while running. Items keep the order of the values.
+    protected static ComboBoxEdit Choice(Type enumType, object selected, Func<Enum, string> label)
     {
         var combo = new ComboBoxEdit();
         combo.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
-        combo.Properties.Items.AddRange(Enum.GetNames(enumType));
-        combo.SelectedItem = selected.ToString();
+        Array values = Enum.GetValues(enumType);
+        combo.Properties.Items.AddRange(values.Cast<Enum>().Select(label).ToArray());
+        combo.SelectedIndex = Array.IndexOf(values, selected);
         return combo;
     }
 

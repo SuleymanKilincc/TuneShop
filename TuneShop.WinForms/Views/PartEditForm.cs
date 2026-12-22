@@ -48,7 +48,7 @@ public sealed class PartEditForm : FormDialog
             return text;
         }
         if (type.IsEnum)
-            return Choice(type, value!);
+            return Choice(type, value!, Names.Option);
         if (type == typeof(int))
             return Number((int)value!, 0, 1_000_000);
         if (type == typeof(double))
@@ -63,7 +63,7 @@ public sealed class PartEditForm : FormDialog
     private static object Read(Type type, Control editor) => editor switch
     {
         SpinEdit spin => type == typeof(int) ? (int)spin.Value : type == typeof(double) ? (double)spin.Value : spin.Value,
-        ComboBoxEdit combo => Enum.Parse(type, (string)combo.SelectedItem),
+        ComboBoxEdit combo => Enum.GetValues(type).GetValue(combo.SelectedIndex)!,
         TextEdit text => text.Text.Trim(),
         _ => throw new NotSupportedException()
     };
