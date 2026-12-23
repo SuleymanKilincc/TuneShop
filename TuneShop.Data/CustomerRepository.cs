@@ -71,6 +71,10 @@ namespace TuneShop.Data
             Customer customer = db.Customers.Find(id)
                 ?? throw new InvalidOperationException("Customer not found.");
 
+            // Their cars go with them, but a car with work orders is history that has to stay.
+            if (db.WorkOrders.Any(o => o.CustomerVehicle!.CustomerId == id))
+                throw new InvalidOperationException("This customer cannot be deleted: one of their cars has work orders.");
+
             db.Customers.Remove(customer);
             db.SaveChanges();
         }

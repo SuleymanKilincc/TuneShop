@@ -49,6 +49,9 @@ namespace TuneShop.Data
             CustomerVehicle car = db.CustomerVehicles.Find(id)
                 ?? throw new InvalidOperationException("Car not found.");
 
+            if (db.WorkOrders.Any(o => o.CustomerVehicleId == id))
+                throw new InvalidOperationException("This car cannot be deleted: it has work orders.");
+
             db.CustomerVehicles.Remove(car);
             db.SaveChanges();
         }

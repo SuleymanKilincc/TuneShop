@@ -37,7 +37,16 @@ internal static class Ui
     // Turns a technical exception into something the person at the counter can act on.
     public static string Describe(Exception e)
     {
-        if (e is DbException || e.InnerException is DbException)
+        // The database answered and said no (another record depends on this one, or a value is taken):
+        // that is not a connection problem. Those error codes start with 23.
+        DbException? database = e as DbException ?? e.InnerException as DbException;
+        if (database?.SqlState?.StartsWith("23", StringComparison.Ordinal) == true)
+            return "Bu işlem yapılamadı: kayıt başka kayıtlara bağlı veya aynı değer zaten kayıtlı.";
+
+        if (e is System.IO.IOException)
+            return "Dosya yazılamadı veya okunamadı. Aynı dosya başka bir programda açıksa kapatıp tekrar deneyin.\n\n" + e.Message;
+
+        if (database != null)
             return "Veritabanına bağlanılamadı. PostgreSQL çalışıyor mu ve bağlantı bilgisi kayıtlı mı?\n\n" + e.Message;
 
         // The repositories report in English; these are the refusals a person can run into.
@@ -46,6 +55,8 @@ internal static class Ui
             "Another customer already has this phone number." => "Bu telefon numarası başka bir müşteride kayıtlı.",
             "A car with this plate is already registered." => "Bu plaka başka bir araçta kayıtlı.",
             "This model cannot be deleted: a customer owns one." => "Bu model silinemez: bir müşterinin bu modelde aracı var.",
+            "This customer cannot be deleted: one of their cars has work orders." => "Bu müşteri silinemez: araçlarından birinin iş emri var. Önce o iş emrini silin.",
+            "This car cannot be deleted: it has work orders." => "Bu araç silinemez: iş emri var. Önce o iş emrini silin.",
             "Customer not found." or "Vehicle not found." or "Part not found." or "Car not found." or "Work order not found." or "Appointment not found."
                 => "Kayıt bulunamadı. Başka biri silmiş olabilir; listeyi yenileyin.",
             "The AI service rejected the API key." => "Yapay zekâ servisi anahtarı kabul etmedi. Anahtarı kontrol edin.",
