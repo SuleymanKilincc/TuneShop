@@ -45,6 +45,12 @@ public class CustomersView : XtraUserControl
             Reload();
         };
         Load += (_, _) => Reload();
+        // Car models may have been edited on another screen since the last visit.
+        VisibleChanged += (_, _) =>
+        {
+            if (Visible && IsHandleCreated)
+                Reload();
+        };
     }
 
     private void BuildToolbar()
@@ -192,7 +198,7 @@ public class CustomersView : XtraUserControl
             return;
         }
 
-        if (!Ui.Confirm($"{car.Plate} plakalı araç silinsin mi?"))
+        if (!Ui.Confirm($"{car.Plate} plakalı araç silinsin mi?\nRandevuları da silinir."))
             return;
 
         if (Ui.Run(() => _cars.Delete(car.Id)))

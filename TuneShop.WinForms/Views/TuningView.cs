@@ -4,6 +4,7 @@ using DevExpress.Utils.Animation;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraTab;
+using TuneShop.Core.Advisor;
 using TuneShop.Core.Dyno;
 using TuneShop.Core.Enums;
 using TuneShop.Core.Models;
@@ -74,6 +75,7 @@ public class TuningView : XtraUserControl
     private readonly List<NumberTween> _nowTween = new List<NumberTween>();
 
     private bool _loading;
+    private bool _choicesLoaded;
     private bool _syncing;
     private bool _animate = true;
 
@@ -94,6 +96,13 @@ public class TuningView : XtraUserControl
         BuildSelectors();
 
         Load += (_, _) => LoadChoices();
+
+        // The screen is kept between visits, so customers, cars and parts changed elsewhere are read again.
+        VisibleChanged += (_, _) =>
+        {
+            if (Visible && _choicesLoaded)
+                RefreshChoices();
+        };
     }
 
     // ---------------------------------------------------------------- layout
@@ -418,7 +427,66 @@ public class TuningView : XtraUserControl
             _customer.SelectedIndex = 0;
             _loading = false;
             FillCars();
+            _choicesLoaded = true;
         });
+    }
+
+    // Reads the lists again and keeps the chosen car with the parts already fitted to it.
+    private void RefreshChoices()
+    {
+        Ui.Run(() =>
+        {
+            int customerId = _customer.SelectedIndex > 0 ? _customerList[_customer.SelectedIndex - 1].Id : 0;
+            int? carId = null, vehicleId = null;
+            if (_car.SelectedIndex >= 0)
+            {
+                carId = _carChoices[_car.SelectedIndex].Car?.Id;
+                vehicleId = _carChoices[_car.SelectedIndex].VehicleId;
+            }
+            List<int> fitted = _build?.Upgrades.Select(p => p.Id).ToList() ?? new List<int>();
+
+            _catalog = _parts.GetAll().ToList();
+            _customerList = _customers.GetAll().ToList();
+
+            _loading = true;
+            _customer.Properties.Items.Clear();
+            _customer.Properties.Items.Add(NoCustomer);
+            _customer.Properties.Items.AddRange(_customerList.Select(c => c.FullName).ToArray());
+            _customer.SelectedIndex = _customerList.FindIndex(c => c.Id == customerId) + 1;
+            _carChoices = ReadCars();
+            _car.Properties.Items.Clear();
+            _car.Properties.Items.AddRange(_carChoices.Select(c => c.Label).ToArray());
+            int same = _carChoices.FindIndex(c => c.Car?.Id == carId && c.VehicleId == vehicleId);
+            _car.SelectedIndex = same >= 0 ? same : _carChoices.Count > 0 ? 0 : -1;
+            _loading = false;
+
+            _advisor.Forget();
+            Vehicle? vehicle = same >= 0 ? _models.GetById(_carChoices[same].VehicleId) : null;
+            if (vehicle == null)
+            {
+                OpenCar();
+                return;
+            }
+
+            // Parts that left the catalog are dropped; the rest come back with today's prices.
+            var toolbox = new AdvisorToolbox(vehicle, _catalog, _rate.Value);
+            _build = toolbox.TryBuild(fitted.Where(id => _catalog.Any(p => p.Id == id)), out _) ?? new Build(vehicle);
+            _stock = BuildSummary.From(new Build(vehicle));
+            _stockCurve = CurveOf(new Build(vehicle));
+            Redraw(false);
+        });
+    }
+
+    // The cars that can be chosen for the selected customer, or the whole catalog without one.
+    private List<(string Label, int VehicleId, CustomerVehicle? Car)> ReadCars()
+    {
+        int index = _customer.SelectedIndex;
+        if (index <= 0)
+            return _models.GetAll().Select(v => ($"{v.Model} ({v.Year})", v.Id, (CustomerVehicle?)null)).ToList();
+
+        return _cars.GetByCustomer(_customerList[index - 1].Id)
+            .Select(c => ($"{c.Plate} - {c.Vehicle?.Model}", c.VehicleId, (CustomerVehicle?)c))
+            .ToList();
     }
 
     // The second drop-down: the customer's cars, or every catalog model when there is no customer.
@@ -429,17 +497,7 @@ public class TuningView : XtraUserControl
 
         Ui.Run(() =>
         {
-            int index = _customer.SelectedIndex;
-            if (index <= 0)
-            {
-                _carChoices = _models.GetAll().Select(v => ($"{v.Model} ({v.Year})", v.Id, (CustomerVehicle?)null)).ToList();
-            }
-            else
-            {
-                _carChoices = _cars.GetByCustomer(_customerList[index - 1].Id)
-                    .Select(c => ($"{c.Plate} - {c.Vehicle?.Model}", c.VehicleId, (CustomerVehicle?)c))
-                    .ToList();
-            }
+            _carChoices = ReadCars();
 
             _loading = true;
             _car.Properties.Items.Clear();

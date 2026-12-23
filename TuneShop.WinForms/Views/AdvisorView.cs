@@ -41,6 +41,7 @@ public class AdvisorView : XtraUserControl
     private decimal _advisorRate;
     private AdvisorProposal? _proposal;
     private bool _busy;
+    private int _conversation;
 
     public AdvisorView(Func<Build?> currentBuild, Func<IReadOnlyList<Part>> catalog, Func<decimal> hourlyRate, Action<Build> apply)
     {
@@ -56,12 +57,16 @@ public class AdvisorView : XtraUserControl
     // A new car or a new rate means the old conversation no longer describes the situation.
     public void Reset()
     {
+        _conversation++;
         _advisor = null;
         _proposal = null;
         _offer.Visible = false;
         _transcript.Text = "";
         Greet();
     }
+
+    // The catalog was read again: the next question starts from it, what is on screen stays.
+    public void Forget() => _advisor = null;
 
     private void Greet()
     {
@@ -181,15 +186,24 @@ public class AdvisorView : XtraUserControl
         Say("Siz", question);
         _question.Text = "";
         SetBusy(true);
+        int conversation = _conversation;
+        ToolAdvisor advisor = _advisor;
         try
         {
-            AdvisorReply reply = await _advisor.AskAsync(question);
+            AdvisorReply reply = await advisor.AskAsync(question);
+
+            // Another car was chosen while waiting: this answer belongs to the old one.
+            if (conversation != _conversation)
+                return;
             Say("Danışman", reply.Text.Length > 0 ? reply.Text : "(boş cevap)");
             ShowOffer(reply.Proposal, build);
         }
-        catch (Exception e) when (e is AdvisorException or ArgumentException)
+        catch (Exception e)
         {
-            Say("Sistem", Ui.Describe(e));
+            // A half-finished exchange would make the service refuse every later question, so start over.
+            _advisor = null;
+            if (conversation == _conversation)
+                Say("Sistem", Ui.Describe(e));
         }
         finally
         {
